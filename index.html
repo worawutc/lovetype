@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบทดสอบภาษารักทั้ง 5 (The 5 Love Languages) ฉบับสมบูรณ์</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Sarabun for Thai readability -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Sarabun', 'sans-serif'],
+                        heading: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        rose: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            200: '#fecdd3',
+                            300: '#fda4af',
+                            400: '#fb7185',
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                            700: '#be123c',
+                            800: '#9f1239',
+                            900: '#881337',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gradient-to-br from-rose-50 via-pink-50 to-amber-50 min-h-screen text-slate-800 selection:bg-rose-200 selection:text-rose-900">
+
+    <!-- Navbar -->
+    <nav class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-rose-100 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-2 cursor-pointer" onclick="resetApp()">
+                <div class="bg-rose-500 text-white p-2 rounded-xl shadow-md shadow-rose-200">
+                    <i data-lucide="heart" class="w-5 h-5 fill-current"></i>
+                </div>
+                <span class="font-heading font-bold text-xl bg-gradient-to-r from-rose-600 to-pink-600 bg-clip-text text-transparent">
+                    LoveLanguage<span class="font-light text-slate-500">.th</span>
+                </span>
+            </div>
+            <div class="flex items-center space-x-3">
+                <button onclick="showGuideModal()" class="text-sm font-heading font-medium text-slate-600 hover:text-rose-600 transition flex items-center gap-1.5 px-3 py-1.5 rounded-lg hover:bg-rose-50">
+                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">คู่มือภาษารัก & การปรับตัว</span>
+                    <span class="sm:hidden">คู่มือ</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="max-w-4xl mx-auto px-4 py-8 sm:py-12">
+
+        <!-- VIEW 1: INTRO SCREEN -->
+        <section id="intro-section" class="bg-white rounded-3xl shadow-xl shadow-rose-100/50 border border-rose-100 p-6 sm:p-12 text-center transition-all duration-300">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-100 text-rose-700 font-heading text-sm font-medium mb-6">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span>ค้นพบภาษาหัวใจของคุณและคนรัก</span>
+            </div>
+            
+            <h1 class="font-heading text-3xl sm:text-5xl font-bold text-slate-900 mb-4 leading-tight">
+                แบบทดสอบ <span class="text-rose-600">ภาษารักทั้ง 5</span><br>ฉบับเจาะลึกความสัมพันธ์
+            </h1>
+            
+            <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
+                ทุกคนมีวิธีการแสดงออกและรับรู้ความรักที่แตกต่างกัน แบบทดสอบ 30 ข้อนี้จะช่วยวิเคราะห์สัดส่วนภาษารักทั้ง 5 ด้านของคุณ พร้อมเจาะลึกจุดแข็ง จุดอ่อน และ <strong>คู่มือการปรับตัวเมื่อคุณและคู่รักมีภาษารักที่แตกต่างกัน</strong>
+            </p>
+
+            <!-- 5 Languages Preview Cards -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-10 text-left">
+                <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-100">
+                    <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center mb-2">
+                        <i data-lucide="message-circle-heart" class="w-4 h-4"></i>
+                    </div>
+                    <h3 class="font-heading font-semibold text-xs sm:text-sm text-slate-800">คำพูดยืนยันความรัก</h3>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Words of Affirmation</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-sky-50/70 border border-sky-100">
+                    <div class="w-8 h-8 rounded-lg bg-sky-100 text-sky-600 flex items-center justify-center mb-2">
+                        <i data-lucide="clock" class="w-4 h-4"></i>
+                    </div>
+                    <h3 class="font-heading font-semibold text-xs sm:text-sm text-slate-800">เวลาที่มีคุณภาพ</h3>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Quality Time</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-purple-50/70 border border-purple-100">
+                    <div class="w-8 h-8 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center mb-2">
+                        <i data-lucide="gift" class="w-4 h-4"></i>
+                    </div>
+                    <h3 class="font-heading font-semibold text-xs sm:text-sm text-slate-800">การให้ของขวัญ</h3>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Receiving Gifts</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-100">
+                    <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center mb-2">
+                        <i data-lucide="hand-helping" class="w-4 h-4"></i>
+                    </div>
+                    <h3 class="font-heading font-semibold text-xs sm:text-sm text-slate-800">การกระทำและบริการ</h3>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Acts of Service</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-rose-50/70 border border-rose-100 col-span-2 sm:col-span-1">
+                    <div class="w-8 h-8 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center mb-2">
+                        <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+                    </div>
+                    <h3 class="font-heading font-semibold text-xs sm:text-sm text-slate-800">การสัมผัสทางกาย</h3>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Physical Touch</p>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button onclick="startQuiz()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-700 hover:to-pink-700 text-white font-heading font-semibold text-lg shadow-lg shadow-rose-200 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                    <span>เริ่มทำแบบทดสอบ (30 ข้อ)</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </button>
+                <button onclick="showGuideModal()" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-heading font-medium text-base transition flex items-center justify-center gap-2">
+                    <i data-lucide="users" class="w-5 h-5 text-rose-500"></i>
+                    <span>อ่านคู่มือจับคู่ภาษารัก</span>
+                </button>
+            </div>
+            
+            <p class="text-xs text-slate-400 mt-6">ใช้เวลาประมาณ 3-5 นาที • เลือกคำตอบที่ตรงกับความรู้สึกของคุณมากที่สุดในแต่ละสถานการณ์</p>
+        </section>
+
+        <!-- VIEW 2: QUIZ SCREEN -->
+        <section id="quiz-section" class="hidden bg-white rounded-3xl shadow-xl shadow-rose-100/50 border border-rose-100 p-6 sm:p-10">
+            <!-- Progress Header -->
+            <div class="mb-8">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="font-heading text-sm font-semibold text-rose-600" id="question-counter">คำถามที่ 1 จาก 30</span>
+                    <span class="font-heading text-sm font-medium text-slate-400" id="progress-percent">3%</span>
+                </div>
+                <div class="w-full bg-rose-100 rounded-full h-2.5 overflow-hidden">
+                    <div id="progress-bar" class="bg-gradient-to-r from-rose-500 to-pink-500 h-2.5 rounded-full transition-all duration-300" style="width: 3.33%"></div>
+                </div>
+            </div>
+
+            <!-- Question Title -->
+            <div class="mb-6">
+                <h2 class="font-heading text-xl sm:text-2xl font-bold text-slate-800 leading-snug">
+                    สิ่งใดที่ทำให้คุณรู้สึกว่า "ได้รับความรักและมีคุณค่า" มากกว่ากัน?
+                </h2>
+                <p class="text-sm text-slate-500 mt-1">เลือกตัวเลือกที่ตรงใจคุณมากที่สุดเพียง 1 ข้อ</p>
+            </div>
+
+            <!-- Options Container -->
+            <div id="options-container" class="space-y-4 mb-8">
+                <!-- Option A & B injected via JS -->
+            </div>
+
+            <!-- Navigation Footer -->
+            <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                <button id="prev-btn" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-100 font-heading text-sm font-medium transition flex items-center gap-1.5 disabled:opacity-30 disabled:pointer-events-none">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                    <span>ย้อนกลับ</span>
+                </button>
+                <div class="text-xs text-slate-400">คลิกที่ตัวเลือกเพื่อไปข้อถัดไปอัตโนมัติ</div>
+            </div>
+        </section>
+
+        <!-- VIEW 3: RESULTS SCREEN -->
+        <section id="result-section" class="hidden space-y-8">
+            
+            <!-- Primary Result Card -->
+            <div class="bg-white rounded-3xl shadow-xl shadow-rose-100/50 border border-rose-100 overflow-hidden">
+                <div class="bg-gradient-to-r from-rose-600 via-pink-600 to-rose-500 p-6 sm:p-10 text-white text-center relative overflow-hidden">
+                    <div class="relative z-10">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-heading font-medium tracking-wide uppercase mb-3">
+                            ภาษารักหลักของคุณคือ
+                        </span>
+                        <h1 id="primary-lang-title" class="font-heading text-3xl sm:text-5xl font-bold mb-2">
+                            <!-- Injected via JS -->
+                        </h1>
+                        <p id="primary-lang-en" class="text-rose-100 font-heading text-base sm:text-lg mb-4">
+                            <!-- Injected via JS -->
+                        </p>
+                        <div id="secondary-lang-badge" class="inline-flex items-center gap-2 bg-black/20 px-4 py-1.5 rounded-xl text-sm">
+                            <!-- Secondary Language injected via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Score Breakdown Bars -->
+                <div class="p-6 sm:p-10">
+                    <h3 class="font-heading text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+                        <i data-lucide="bar-chart-3" class="w-5 h-5 text-rose-500"></i>
+                        <span>สัดส่วนคะแนนภาษารักทั้ง 5 ด้านของคุณ</span>
+                    </h3>
+                    <div id="score-bars-container" class="space-y-4 mb-8">
+                        <!-- Bars injected via JS -->
+                    </div>
+
+                    <!-- Deep Dive Analysis of Primary Language -->
+                    <div id="primary-detail-container" class="bg-slate-50 rounded-2xl p-6 border border-slate-100 space-y-6">
+                        <!-- Detailed breakdown injected via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Couple Compatibility & Adaptation Matrix -->
+            <div class="bg-white rounded-3xl shadow-xl shadow-rose-100/50 border border-rose-100 p-6 sm:p-10">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+                    <div>
+                        <span class="text-rose-600 font-heading font-semibold text-xs uppercase tracking-wider">Couple Compatibility Guide</span>
+                        <h2 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+                            คู่มือการปรับตัวเมื่อคู่รักมีภาษารักต่างกัน
+                        </h2>
+                        <p class="text-slate-600 text-sm mt-1">
+                            เลือกภาษารักหลักของ <strong>"แฟนหรือคู่ชีวิตของคุณ"</strong> ด้านล่าง เพื่อดูวิธีสื่อสาร จุดที่มักเข้าใจผิด และแนวทางปรับตัวเข้าหากันอย่างละเอียด
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Selector for Partner's Love Language -->
+                <div class="my-6">
+                    <label class="block font-heading text-sm font-semibold text-slate-700 mb-3">
+                        เลือกภาษารักของคู่รักคุณ (เปรียบเทียบกับคุณ: <span id="your-lang-label" class="text-rose-600"></span>):
+                    </label>
+                    <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5" id="partner-selector-buttons">
+                        <!-- Partner selector buttons injected via JS -->
+                    </div>
+                </div>
+
+                <!-- Dynamic Adaptation Guide Output -->
+                <div id="adaptation-guide-content" class="mt-6 transition-all duration-300">
+                    <!-- Detailed Couple Adaptation Guide injected via JS -->
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pb-8">
+                <button onclick="copyResultSummary()" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white font-heading font-medium text-sm shadow-md transition flex items-center justify-center gap-2">
+                    <i data-lucide="copy" class="w-4 h-4"></i>
+                    <span>คัดลอกผลลัพธ์ส่งให้คนรัก</span>
+                </button>
+                <button onclick="resetApp()" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 font-heading font-medium text-sm transition flex items-center justify-center gap-2">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    <span>ทำแบบทดสอบใหม่อีกครั้ง</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Toast Notification (No alert()) -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 font-heading text-sm">
+        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400"></i>
+        <span id="toast-message">คัดลอกข้อความเรียบร้อยแล้ว!</span>
+    </div>
+
+    <!-- Full Encyclopedia / Couple Guide Modal -->
+    <div id="guide-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm overflow-y-auto p-4 sm:p-6">
+        <div class="bg-white rounded-3xl max-w-4xl mx-auto my-4 shadow-2xl border border-rose-100 overflow-hidden">
+            <div class="bg-rose-600 text-white px-6 py-5 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="book-heart" class="w-6 h-6"></i>
+                    <h2 class="font-heading text-xl font-bold">สารานุกรมภาษารักทั้ง 5 และการจับคู่ปรับตัว</h2>
+                </div>
+                <button onclick="closeGuideModal()" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            
+            <div class="p-6 sm:p-8 max-h-[80vh] overflow-y-auto space-y-8">
+                <p class="text-slate-600 text-sm leading-relaxed">
+                    ทฤษฎี <strong>The 5 Love Languages</strong> คิดค้นโดย <em>ดร. แกรี่ แชปแมน (Dr. Gary Chapman)</em> อธิบายว่ามนุษย์เรามี "ถังความรัก" (Love Tank) ที่จะเต็มได้ก็ต่อเมื่อได้รับความรักในภาษาที่ตัวเองเข้าใจ ปัญหาส่วนใหญ่ของคู่รักไม่ได้เกิดจากการหมดรัก แต่เกิดจากการ <strong>"พูดคนละภาษา"</strong>
+                </p>
+
+                <!-- Interactive Matrix inside Modal -->
+                <div class="bg-rose-50/60 rounded-2xl p-5 border border-rose-100">
+                    <h3 class="font-heading font-bold text-slate-800 mb-3">สำรวจแนวทางการปรับตัวระหว่างคู่รัก</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-xs font-heading font-semibold text-slate-600 mb-1">ภาษารักของคุณ:</label>
+                            <select id="modal-my-lang" onchange="updateModalMatrix()" class="w-full rounded-xl border border-rose-200 bg-white px-3.5 py-2.5 text-sm font-heading text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-500">
+                                <option value="words">1. คำพูดยืนยันความรัก (Words of Affirmation)</option>
+                                <option value="time">2. เวลาที่มีคุณภาพ (Quality Time)</option>
+                                <option value="gifts">3. การให้ของขวัญ (Receiving Gifts)</option>
+                                <option value="service">4. การกระทำและบริการ (Acts of Service)</option>
+                                <option value="touch">5. การสัมผัสทางกาย (Physical Touch)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-heading font-semibold text-slate-600 mb-1">ภาษารักของคนรัก:</label>
+                            <select id="modal-partner-lang" onchange="updateModalMatrix()" class="w-full rounded-xl border border-rose-200 bg-white px-3.5 py-2.5 text-sm font-heading text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-500">
+                                <option value="time">2. เวลาที่มีคุณภาพ (Quality Time)</option>
+                                <option value="words">1. คำพูดยืนยันความรัก (Words of Affirmation)</option>
+                                <option value="gifts">3. การให้ของขวัญ (Receiving Gifts)</option>
+                                <option value="service">4. การกระทำและบริการ (Acts of Service)</option>
+                                <option value="touch">5. การสัมผัสทางกาย (Physical Touch)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="modal-matrix-output"></div>
+                </div>
+
+                <!-- Overview of all 5 languages -->
+                <div id="modal-all-languages" class="space-y-4">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // =========================================================================
+        // 1. DATA DEFINITIONS: 5 LOVE LANGUAGES DETAILED PROFILES
+        // =========================================================================
+        const LOVE_LANGUAGES = {
+            words: {
+                id: 'words',
+                name: 'คำพูดยืนยันความรัก',
+                enName: 'Words of Affirmation',
+                color: 'amber',
+                bgClass: 'bg-amber-500',
+                lightBg: 'bg-amber-50',
+                borderClass: 'border-amber-200',
+                textClass: 'text-amber-700',
+                icon: 'message-circle-heart',
+                tagline: '“คำพูดที่จริงใจและอ่อนโยน คือออกซิเจนหล่อเลี้ยงหัวใจ”',
+                description: 'คุณให้ความสำคัญกับการสื่อสารด้วยถ้อยคำ การได้ยินคำบอกรัก คำชื่นชม การให้กำลังใจ หรือแม้แต่ข้อความสั้นๆ ที่แสดงความห่วงใย สามารถเติมเต็มถังความรักของคุณได้อย่างมหาศาล ในทางกลับกัน คำพูดที่รุนแรง การวิจารณ์ หรือการเงียบเฉยไม่พูดจา จะทำร้ายจิตใจคุณได้ลึกซึ้งกว่าคนอื่น',
+                howToFillTank: [
+                    'บอกรักและบอกเหตุผลว่าทำไมถึงรักในแต่ละวัน',
+                    'ชื่นชมในความพยายามหรือรายละเอียดเล็กๆ น้อยๆ เช่น "วันนี้คุณแต่งตัวน่ารักจัง" หรือ "ขอบคุณที่ตั้งใจทำงานเพื่อเรานะ"',
+                    'ส่งข้อความหรือโน้ตให้กำลังใจระหว่างวันเมื่อต้องเจอเรื่องเครียด',
+                    'กล่าวคำขอโทษอย่างจริงใจเมื่อทำผิด และหลีกเลี่ยงการประชดประชัน'
+                ],
+                triggers: [
+                    'คำพูดประชดประชัน การตำหนิต่อหน้าคนอื่น หรือน้ำเสียงที่แข็งกระด้าง',
+                    'การละเลยไม่ตอบข้อความ หรือการคิดว่า "อยู่ด้วยกันก็รู้อยู่แล้วว่ารัก ไม่เห็นต้องพูด"'
+                ],
+                howToCommunicate: [
+                    '“เวลาที่คุณชมหรือส่งข้อความหาฉันสั้นๆ ระหว่างวัน มันทำให้ฉันมีกำลังใจทำงานขึ้นเยอะเลย”',
+                    '“ตอนนี้ฉันกำลังเครียดมาก แค่อยากได้ยินคำให้กำลังใจจากคุณสักนิดก็พอแล้ว”'
+                ],
+                emptyTankSigns: 'รู้สึกไม่มั่นใจในความสัมพันธ์ คิดมากว่าอีกฝ่ายเบื่อหรือหมดรัก และอ่อนไหวง่ายต่อคำพูดหรือน้ำเสียงของคนรัก'
+            },
+            time: {
+                id: 'time',
+                name: 'เวลาที่มีคุณภาพ',
+                enName: 'Quality Time',
+                color: 'sky',
+                bgClass: 'bg-sky-500',
+                lightBg: 'bg-sky-50',
+                borderClass: 'border-sky-200',
+                textClass: 'text-sky-700',
+                icon: 'clock',
+                tagline: '“การอยู่ตรงหน้าอย่างเต็มร้อย คือของขวัญที่ล้ำค่าที่สุด”',
+                description: 'สำหรับคุณ ความรักวัดกันที่ "ความใส่ใจและการทุ่มเทเวลา" ไม่ใช่แค่การนั่งอยู่ห้องเดียวกันแต่ต่างคนต่างเล่นมือถือ แต่คือการสบตา พูดคุยแลกเปลี่ยนความรู้สึก และทำกิจกรรมร่วมกันโดยไม่มีสิ่งรบกวน คุณจะรู้สึกโดดเดี่ยวทันทีหากคนรักไม่มีเวลาให้หรือเลื่อนนัดบ่อยครั้ง',
+                howToFillTank: [
+                    'วางโทรศัพท์มือถือและปิดหน้าจอทีวีระหว่างทานข้าวหรือพูดคุยกัน',
+                    'สบตาและตั้งใจฟังโดยไม่ขัดจังหวะหรือรีบตัดสิน (Active Listening)',
+                    'จัดสรรเวลา "Date Night" หรือไปเดินเล่น ทำกิจกรรมใหม่ๆ ร่วมกันอย่างสม่ำเสมอ',
+                    'ให้ความสำคัญกับนัดหมายของคู่รักเป็นอันดับต้นๆ'
+                ],
+                triggers: [
+                    'การเล่นมือถือขณะกำลังคุยกัน หรือการรับฟังแบบขอไปที',
+                    'การยกเลิกนัดกระทันหัน หรือการทำงานหนักจนไม่มีเวลาให้กันเลย'
+                ],
+                howToCommunicate: [
+                    '“คืนนี้เรามาวางมือถือสัก 30 นาที แล้วนั่งคุยอัปเดตชีวิตกันแบบสบายๆ ดีไหม?”',
+                    '“วันหยุดสุดสัปดาห์นี้ ฉันอยากไปเดินเล่นหรือหาอะไรอร่อยๆ ทานด้วยกันสองคนจัง”'
+                ],
+                emptyTankSigns: 'รู้สึกเหงาแม้จะนั่งอยู่ข้างกัน รู้สึกว่าตัวเองเป็นตัวเลือกท้ายๆ รองจากงาน เพื่อน หรือหน้าจอโทรศัพท์'
+            },
+            gifts: {
+                id: 'gifts',
+                name: 'การให้ของขวัญ',
+                enName: 'Receiving Gifts',
+                color: 'purple',
+                bgClass: 'bg-purple-500',
+                lightBg: 'bg-purple-50',
+                borderClass: 'border-purple-200',
+                textClass: 'text-purple-700',
+                icon: 'gift',
+                tagline: '“ของทุกชิ้นคือสัญลักษณ์ของความคิดถึงและความใส่ใจ”',
+                description: 'คนมักเข้าใจผิดว่าคนที่มีภาษารักนี้เป็นคนวัตถุนิยม แต่ความจริงแล้วคุณไม่ได้มองที่มูลค่าเงิน คุณมองที่ "ความตั้งใจเบื้องหลังของชิ้นนั้น" การที่คนรักเห็นของบางอย่างแล้วนึกถึงคุณ หรือจำได้ว่าคุณเคยบ่นว่าอยากได้อะไร สิ่งนั้นคือหลักฐานที่เป็นรูปธรรมว่าคุณอยู่ในความคิดของเขาเสมอ',
+                howToFillTank: [
+                    'ซื้อขนมหรือของเล็กๆ น้อยๆ ที่เขาชอบติดไม้ติดมือกลับมาฝากโดยไม่ต้องรอวันพิเศษ',
+                    'จดจำวันสำคัญ (วันเกิด วันครบรอบ) และเตรียมของขวัญที่มีความหมายทางใจให้',
+                    'เก็บตั๋วหนัง ดอกไม้แห้ง หรือของที่ระลึกจากการไปเที่ยวด้วยกัน',
+                    'เขียนการ์ดทำมือหรือเลือกของที่สื่อถึงความทรงจำร่วมกัน'
+                ],
+                triggers: [
+                    'การลืมวันเกิดหรือวันครบรอบโดยไม่มีของขวัญหรือสัญลักษณ์แทนใจใดๆ',
+                    'การให้ของขวัญแบบขอไปที ไม่ใส่ใจรสนิยมของผู้รับ'
+                ],
+                howToCommunicate: [
+                    '“ไม่ต้องเป็นของราคาแพงเลย แค่เวลาคุณเดินผ่านร้านขนมแล้วนึกถึงฉัน ฉันก็ดีใจมากแล้ว”',
+                    '“วันครบรอบปีนี้ เรามาแลกการ์ดเขียนความในใจหรือของที่ระลึกเล็กๆ กันนะ”'
+                ],
+                emptyTankSigns: 'รู้สึกว่าตัวเองไม่อยู่ในสายตาหรือความคิดของอีกฝ่ายเมื่อไม่ได้อยู่ด้วยกัน และรู้สึกว่าวันสำคัญขาดความพิเศษ'
+            },
+            service: {
+                id: 'service',
+                name: 'การกระทำและบริการ',
+                enName: 'Acts of Service',
+                color: 'emerald',
+                bgClass: 'bg-emerald-500',
+                lightBg: 'bg-emerald-50',
+                borderClass: 'border-emerald-200',
+                textClass: 'text-emerald-700',
+                icon: 'hand-helping',
+                tagline: '“การกระทำเสียงดังกว่าคำพูดเสมอ”',
+                description: 'สำหรับคุณ คำว่ารักจะมีความหมายก็ต่อเมื่อเห็นการลงมือทำเพื่อแบ่งเบาภาระหรือดูแลซึ่งกันและกัน เช่น การช่วยทำงานบ้าน การทำอาหารให้ทาน การขับรถไปรับ-ส่ง หรือการช่วยแก้ปัญหาเมื่อคุณเหนื่อยล้า คุณจะรู้สึกว่าได้รับความรักเมื่อคนรักสังเกตเห็นสิ่งที่คุณต้องการความช่วยเหลือและลงมือทำทันที',
+                howToFillTank: [
+                    'ช่วยแบ่งเบาภาระงานบ้าน เช่น ล้างจาน ซักผ้า เก็บห้อง โดยไม่ต้องรอให้เอ่ยปากขอ',
+                    'ดูแลยามเจ็บป่วย หายา หาอาหาร หรือช่วยจัดการธุระยุ่งยากให้',
+                    'สังเกตสิ่งที่ทำให้คนรักเหนื่อยใจและอาสาเข้าไปช่วยเหลืออย่างเต็มใจ',
+                    'รักษาคำพูด เมื่อรับปากว่าจะทำสิ่งใดให้ ทำให้สำเร็จตามที่พูด'
+                ],
+                triggers: [
+                    'การพูดว่ารักแต่ไม่เคยช่วยแบ่งเบาภาระ ปล่อยให้เหนื่อยอยู่ฝ่ายเดียว',
+                    'การรับปากว่าจะช่วยทำอะไรให้แล้วลืม หรือทำด้วยท่าทีหงุดหงิดไม่เต็มใจ'
+                ],
+                howToCommunicate: [
+                    '“วันนี้ฉันเหนื่อยมากเลย ถ้าคุณช่วยล้างจานหรือเก็บของตรงนี้ให้ ฉันจะซาบซึ้งใจมาก”',
+                    '“เวลาที่คุณช่วยจัดการเรื่องต่างๆ ให้โดยไม่ต้องรอให้บอก ฉันรู้สึกอบอุ่นและปลอดภัยมาก”'
+                ],
+                emptyTankSigns: 'รู้สึกเหนื่อยล้าทั้งกายและใจ รู้สึกเหมือนต้องแบกรับทุกอย่างไว้คนเดียว และมองว่าคำบอกรักของอีกฝ่ายดูว่างเปล่า'
+            },
+            touch: {
+                id: 'touch',
+                name: 'การสัมผัสทางกาย',
+                enName: 'Physical Touch',
+                color: 'rose',
+                bgClass: 'bg-rose-500',
+                lightBg: 'bg-rose-50',
+                borderClass: 'border-rose-200',
+                textClass: 'text-rose-700',
+                icon: 'heart-handshake',
+                tagline: '“อ้อมกอดและสัมผัสที่อบอุ่น คือภาษาที่ลึกซึ้งกว่าคำพูดนับพัน”',
+                description: 'การเชื่อมต่อทางร่างกายคือช่องทางหลักที่ทำให้คุณรู้สึกปลอดภัย อบอุ่น และเป็นที่รัก ไม่ว่าจะเป็นการจับมือขณะเดินด้วยกัน การโอบกอดจากด้านหลัง การลูบหัว การนั่งพิงไหล่ หรือความใกล้ชิดลึกซึ้ง หากขาดการสัมผัสทางกายไปนานๆ คุณจะรู้สึกห่างเหินและไม่มั่นคงในความสัมพันธ์',
+                howToFillTank: [
+                    'กอดกันทุกเช้าก่อนออกไปทำงาน และกอดทักทายเมื่อกลับมาเจอกัน',
+                    'จับมือ โอบไหล่ หรือนั่งใกล้ชิดกันเวลาดูหนังหรือเดินทาง',
+                    'ลูบหลัง ลูบศีรษะ หรือนวดเบาๆ เพื่อปลอบโยนเวลาคนรักเครียดหรือเหนื่อยล้า',
+                    'ให้ความสำคัญกับความใกล้ชิดทางกายอย่างสม่ำเสมอด้วยความทะนุถนอม'
+                ],
+                triggers: [
+                    'การผลักไส ปัดมือออก หรือแสดงท่าทีรำคาญเมื่อเข้าใกล้',
+                    'การเว้นระยะห่างทางกายเป็นเวลานานโดยไม่มีการกอดหรือสัมผัสเลย'
+                ],
+                howToCommunicate: [
+                    '“วันนี้เจอเรื่องหนักๆ มา ขอกอดแน่นๆ ชาร์จพลังหน่อยได้ไหม?”',
+                    '“เวลาเดินด้วยกัน ฉันชอบเวลาที่คุณจับมือหรือโอบไหล่ มันทำให้ฉันรู้สึกอุ่นใจ”'
+                ],
+                emptyTankSigns: 'รู้สึกห่างเหิน เย็นชา เหมือนมีกำแพงกั้นระหว่างกัน และต้องการการยืนยันความใกล้ชิดทางกายอย่างมาก'
+            }
+        };
+
+        // =========================================================================
+        // 2. QUIZ QUESTIONS (30 PAIRED-CHOICE QUESTIONS COVERING ALL 10 PAIRS x 3)
+        // =========================================================================
+        const QUIZ_QUESTIONS = [
+            // Pair 1: Words vs Time (3 questions)
+            { a: { text: "ได้รับข้อความหวานๆ หรือคำชื่นชมจากคนรักโดยไม่มีโอกาสพิเศษ", lang: "words" }, b: { text: "ได้นั่งพูดคุยแลกเปลี่ยนเรื่องราวชีวิตกับคนรักแบบไม่มีใครเล่นมือถือ", lang: "time" } },
+            { a: { text: "คนรักเอ่ยปากชมเชยความสำเร็จของคุณต่อหน้าเพื่อนหรือครอบครัว", lang: "words" }, b: { text: "คนรักเคลียร์ตารางงานทั้งหมดเพื่อมาใช้เวลาวันหยุดอยู่กับคุณสองคน", lang: "time" } },
+            { a: { text: "คนรักเขียนการ์ดหรือส่งข้อความยาวๆ บอกว่าเขาภูมิใจในตัวคุณแค่ไหน", lang: "words" }, b: { text: "ได้ไปเดินเล่นหรือออกเดทในสถานที่เงียบสงบด้วยกันสองต่อสอง", lang: "time" } },
+
+            // Pair 2: Words vs Gifts (3 questions)
+            { a: { text: "คนรักพูดให้กำลังใจอย่างอบอุ่นในวันที่คุณรู้สึกท้อแท้", lang: "words" }, b: { text: "คนรักซื้อของขวัญเล็กๆ น้อยๆ ที่คุณเคยบ่นว่าอยากได้มาเซอร์ไพรส์", lang: "gifts" } },
+            { a: { text: "ได้ยินคำว่า 'ฉันรักคุณ' และเหตุผลที่เขารักคุณอย่างชัดเจน", lang: "words" }, b: { text: "ได้รับของฝากจากทริปที่คนรักเดินทางไปทำงานต่างจังหวัด", lang: "gifts" } },
+            { a: { text: "คนรักกล่าวคำขอบคุณอย่างซาบซึ้งในสิ่งที่คุณทำให้", lang: "words" }, b: { text: "คนรักจดจำวันครบรอบและมอบของขวัญที่มีความหมายพิเศษให้", lang: "gifts" } },
+
+            // Pair 3: Words vs Service (3 questions)
+            { a: { text: "คนรักเอ่ยปากชมว่าคุณดูดีหรือทำอาหารอร่อยมาก", lang: "words" }, b: { text: "คนรักอาสาล้างจานและเก็บกวาดห้องให้หลังทานข้าวเสร็จ", lang: "service" } },
+            { a: { text: "ได้รับข้อความให้กำลังใจก่อนที่คุณจะต้องเข้าประชุมหรือสอบสำคัญ", lang: "words" }, b: { text: "คนรักเตรียมอาหารเช้าหรือชงกาแฟไว้ให้คุณก่อนออกจากบ้าน", lang: "service" } },
+            { a: { text: "คนรักบอกรักคุณบ่อยๆ ตลอดทั้งวัน", lang: "words" }, b: { text: "คนรักช่วยซ่อมแซมของใช้ที่เสียหรือจัดการธุระยุ่งยากแทนคุณ", lang: "service" } },
+
+            // Pair 4: Words vs Touch (3 questions)
+            { a: { text: "คนรักพูดคำปลอบโยนที่เข้าใจความรู้สึกของคุณในวันที่ร้องไห้", lang: "words" }, b: { text: "คนรักดึงคุณเข้าไปกอดแน่นๆ และลูบหลังเบาๆ โดยไม่ต้องพูดอะไร", lang: "touch" } },
+            { a: { text: "ได้รับคำชมเรื่องบุคลิกภาพและเสน่ห์ของคุณจากคนรัก", lang: "words" }, b: { text: "คนรักเดินจับมือคุณตลอดเวลาที่เดินห้างหรือเดินเล่นด้วยกัน", lang: "touch" } },
+            { a: { text: "คนรักส่งข้อความเสียงหวานๆ มาบอกฝันดีก่อนนอน", lang: "words" }, b: { text: "ได้นอนกอดหรือซบไหล่คนรักก่อนหลับ", lang: "touch" } },
+
+            // Pair 5: Time vs Gifts (3 questions)
+            { a: { text: "ได้ไปเที่ยวพักผ่อนต่างจังหวัดด้วยกันโดยไม่รีบร้อน", lang: "time" }, b: { text: "ได้รับของขวัญวันเกิดที่คนรักตั้งใจเลือกสรรมาเพื่อคุณโดยเฉพาะ", lang: "gifts" } },
+            { a: { text: "คนรักตั้งใจฟังคุณเล่าเรื่องราวในแต่ละวันอย่างจดจ่อ", lang: "time" }, b: { text: "คนรักซื้อดอกไม้หรือขนมร้านโปรดมาให้ในวันธรรมดา", lang: "gifts" } },
+            { a: { text: "ได้ทำกิจกรรมงานอดิเรกหรือดูหนังเรื่องโปรดด้วยกันที่บ้าน", lang: "time" }, b: { text: "คนรักมอบเครื่องประดับหรือของใช้ที่คุณสามารถพกติดตัวไว้ระลึกถึงเขา", lang: "gifts" } },
+
+            // Pair 6: Time vs Service (3 questions)
+            { a: { text: "คนรักสละเวลามานั่งคุยเล่นกับคุณแม้ในวันที่เขายุ่งมาก", lang: "time" }, b: { text: "คนรักขับรถไปรับ-ส่งคุณในวันที่ฝนตกหรือรถติดหนัก", lang: "service" } },
+            { a: { text: "ได้ทานมื้อค่ำสุดพิเศษและพูดคุยเปิดใจกันยาวๆ", lang: "time" }, b: { text: "คนรักช่วยดูแลจัดการงานบ้านทั้งหมดเพื่อให้คุณได้พักผ่อนเต็มที่", lang: "service" } },
+            { a: { text: "คนรักร่วมเดินทางไปทำกิจกรรมที่คุณชอบเป็นเพื่อน", lang: "time" }, b: { text: "คนรักช่วยวางแผนและจัดการเรื่องเอกสารหรือการเดินทางให้ทั้งหมด", lang: "service" } },
+
+            // Pair 7: Time vs Touch (3 questions)
+            { a: { text: "ได้ใช้เวลาพูดคุยกันอย่างลึกซึ้งถึงความฝันและอนาคต", lang: "time" }, b: { text: "ได้นั่งพิงไหล่และจับมือกันเงียบๆ ริมระเบียง", lang: "touch" } },
+            { a: { text: "คนรักให้ความสนใจคุณเพียงคนเดียวในงานปาร์ตี้", lang: "time" }, b: { text: "คนรักโอบเอวหรือโอบไหล่คุณอย่างทะนุถนอมเมื่ออยู่ท่ามกลางผู้คน", lang: "touch" } },
+            { a: { text: "ได้ทำอาหารมื้อเย็นร่วมกันในครัวอย่างสนุกสนาน", lang: "time" }, b: { text: "คนรักเข้ามาสวมกอดจากด้านหลังขณะที่คุณกำลังทำอาหารอยู่", lang: "touch" } },
+
+            // Pair 8: Gifts vs Service (3 questions)
+            { a: { text: "คนรักจดจำไซส์เสื้อผ้าหรือสไตล์ที่คุณชอบและซื้อมาฝาก", lang: "gifts" }, b: { text: "คนรักช่วยซักรีดเสื้อผ้าชุดโปรดให้คุณพร้อมใส่ในวันรุ่งขึ้น", lang: "service" } },
+            { a: { text: "ได้รับของขวัญเซอร์ไพรส์ในกล่องที่ห่ออย่างประณีต", lang: "gifts" }, b: { text: "คนรักช่วยดูแลคุณอย่างใกล้ชิดและหายามาให้ทานตอนคุณไม่สบาย", lang: "service" } },
+            { a: { text: "คนรักเห็นของบางอย่างแล้วนึกถึงคุณจึงซื้อกลับมาฝาก", lang: "gifts" }, b: { text: "คนรักช่วยทำความสะอาดรถหรือตรวจเช็กสภาพรถให้คุณก่อนเดินทาง", lang: "service" } },
+
+            // Pair 9: Gifts vs Touch (3 questions)
+            { a: { text: "คนรักมอบของขวัญที่ระลึกในโอกาสสำคัญของความสัมพันธ์", lang: "gifts" }, b: { text: "คนรักจูบหน้าผากและกอดคุณอย่างอบอุ่นในโอกาสสำคัญ", lang: "touch" } },
+            { a: { text: "ได้รับของฝากเล็กๆ น้อยๆ ที่แสดงว่าเขานึกถึงคุณเสมอ", lang: "gifts" }, b: { text: "คนรักลูบศีรษะหรือนวดไหล่ให้คุณเบาๆ เวลาคุณเหนื่อยล้า", lang: "touch" } },
+            { a: { text: "คนรักตั้งใจเลือกซื้อของที่ช่วยอำนวยความสะดวกในชีวิตประจำวันให้คุณ", lang: "gifts" }, b: { text: "คนรักกอดทักทายคุณทันทีที่เปิดประตูเข้ามาเจอกัน", lang: "touch" } },
+
+            // Pair 10: Service vs Touch (3 questions)
+            { a: { text: "คนรักช่วยแบ่งเบาภาระงานที่คุณกำลังทำไม่ทัน", lang: "service" }, b: { text: "คนรักเข้ามาโอบกอดเพื่อให้กำลังใจเมื่อเห็นคุณเครียดกับงาน", lang: "touch" } },
+            { a: { text: "คนรักเตรียมน้ำอุ่นหรือจัดเตียงนอนให้คุณอย่างเรียบร้อย", lang: "service" }, b: { text: "คนรักนอนกอดและลูบแขนคุณเบาๆ จนคุณหลับ", lang: "touch" } },
+            { a: { text: "คนรักอาสาออกไปซื้อของหรือทำธุระข้างนอกแทนคุณในวันที่อากาศร้อน", lang: "service" }, b: { text: "คนรักจับมือคุณไว้แน่นๆ ตลอดเวลาที่เดินข้างกัน", lang: "touch" } }
+        ];
+
+        // =========================================================================
+        // 3. COUPLE COMPATIBILITY & ADAPTATION MATRIX (ALL 25 COMBINATIONS)
+        // =========================================================================
+        function getCoupleAdaptationData(myLang, partnerLang) {
+            const me = LOVE_LANGUAGES[myLang];
+            const partner = LOVE_LANGUAGES[partnerLang];
+
+            // Case A: Same Love Language
+            if (myLang === partnerLang) {
+                const sameGuides = {
+                    words: {
+                        dynamic: "คู่รักนักสื่อสารและเติมพลังบวก (The Affirming Duo)",
+                        synergy: "พวกคุณเข้าใจพลังของคำพูดเป็นอย่างดี จึงมักบอกรัก ชื่นชม และส่งข้อความหวานๆ ให้กันสม่ำเสมอ ทำให้บรรยากาศในความสัมพันธ์อบอุ่นและชัดเจน",
+                        pitfall: "เมื่อเกิดความขัดแย้งหรืออารมณ์ร้อน คำพูดที่รุนแรงหรือประชดประชันจะกลายเป็นอาวุธที่ทำร้ายกันได้เจ็บปวดที่สุด เพราะต่างฝ่ายต่างให้ความสำคัญกับคำพูดมาก",
+                        scenario: "เมื่อทะเลาะกันเรื่องเล็กน้อย ทั้งคู่ต่างใช้คำพูดโต้เถียงอย่างเผ็ดร้อน จนลืมประเด็นหลักและเหลือเพียงความเจ็บปวดจากถ้อยคำที่อีกฝ่ายพูดออกมา",
+                        myAction: "ฝึกควบคุมอารมณ์ก่อนพูดในยามโกรธ ใช้คำพูดที่สื่อสารความรู้สึก (I-Message) แทนการกล่าวโทษ และหมั่นชื่นชมในเรื่องเล็กๆ น้อยๆ ต่อไป",
+                        partnerAction: "ทำข้อตกลงร่วมกันว่าจะไม่ใช้คำพูดทำร้ายจิตใจหรือขุดเรื่องเก่ามาพูดเวลาทะเลาะกัน และบอกรักกันก่อนนอนทุกคืน",
+                        weeklyChallenge: "ส่งข้อความชื่นชมข้อดีของกันและกันคนละ 1 เรื่องทุกเช้าก่อนเริ่มงานตลอดสัปดาห์",
+                        magicPhrase: "“ตอนนี้เราทั้งคู่กำลังอารมณ์ร้อน ขอพักหายใจสัก 10 นาทีแล้วค่อยกลับมาคุยกันดีๆ นะ เพราะความรู้สึกของคุณสำคัญกับฉันมาก”"
+                    },
+                    time: {
+                        dynamic: "คู่รักนักเดินทางและเพื่อนคู่คิด (The Inseparable Companions)",
+                        synergy: "พวกคุณให้คุณค่ากับการอยู่ด้วยกันและแบ่งปันประสบการณ์ร่วมกัน ทำให้มีกิจกรรมทำร่วมกันมากมายและสนิทสนมกันเหมือนเพื่อนสนิท",
+                        pitfall: "อาจละเลยการแสดงออกด้านอื่น เช่น ลืมพูดชมเชย หรือลืมดูแลเรื่องเล็กๆ น้อยๆ รวมถึงอาจรู้สึกอึดอัดหากฝ่ายใดฝ่ายหนึ่งติดงานหนักจนตารางเวลาไม่ตรงกัน",
+                        scenario: "สัปดาห์ไหนที่ฝ่ายหนึ่งติดโปรเจกต์ด่วนจนต้องยกเลิกนัดทานข้าว อีกฝ่ายจะรู้สึกเคว้งคว้างและน้อยใจอย่างหนักแม้จะเข้าใจเหตุผลก็ตาม",
+                        myAction: "หากช่วงไหนงานยุ่ง ควรสื่อสารล่วงหน้าและนัดหมาย 'เวลาคุณภาพแบบสั้นแต่เข้มข้น' เช่น ทานข้าวเช้าด้วยกัน 20 นาทีโดยไม่แตะมือถือ",
+                        partnerAction: "ร่วมกันวางแผนทริปหรือกิจกรรมใหม่ๆ เดือนละครั้ง และหมั่นเติมคำพูดชื่นชมหรือการกอดระหว่างใช้เวลาร่วมกัน",
+                        weeklyChallenge: "จัด 'No-Screen Date Night' สัปดาห์ละ 1 คืน ปิดแจ้งเตือนมือถือทุกเครื่องแล้วทำอาหารหรือเล่นบอร์ดเกมด้วยกัน",
+                        magicPhrase: "“สัปดาห์นี้งานฉันยุ่งมาก แต่คืนวันศุกร์นี้ฉันล็อกเวลาไว้ให้คุณคนเดียวเลยนะ อยากไปทำอะไรด้วยกันดี?”"
+                    },
+                    gifts: {
+                        dynamic: "คู่รักนักสร้างเซอร์ไพรส์และความทรงจำ (The Thoughtful Givers)",
+                        synergy: "พวกคุณชอบสร้างความประทับใจให้กันผ่านของแทนใจ ทำให้ทุกเทศกาลและวันธรรมดามีสีสันและเต็มไปด้วยสัญลักษณ์แห่งความรัก",
+                        pitfall: "อาจเกิดความกดดันเรื่องงบประมาณ หรือความคาดหวังว่าของขวัญชิ้นต่อไปต้องพิเศษขึ้นเรื่อยๆ จนมองข้ามการรับฟังความรู้สึกเชิงลึก",
+                        scenario: "เมื่อถึงวันครบรอบ ทั้งคู่ต่างกังวลว่าจะเลือกของขวัญได้ถูกใจอีกฝ่ายเท่าครั้งก่อนไหม จนความสุขในการฉลองกลายเป็นความเครียด",
+                        myAction: "เน้นคุณค่าทางใจมากกว่ามูลค่าเงิน เช่น การเขียนการ์ด ทำของแฮนด์เมด หรือเลือกของที่สื่อถึงความทรงจำร่วมกัน",
+                        partnerAction: "ตกลงงบประมาณสำหรับของขวัญในแต่ละโอกาสอย่างเปิดเผย และหมั่นใช้เวลาพูดคุยโดยไม่มีสิ่งของมาคั่นกลาง",
+                        weeklyChallenge: "แลกเปลี่ยน 'ของขวัญไร้ราคา' ในสัปดาห์นี้ เช่น เพลย์ลิสต์เพลงที่นึกถึงอีกฝ่าย รูปถ่ายคู่พร้อมข้อความ หรือดอกไม้ริมทาง",
+                        magicPhrase: "“ของชิ้นนี้อาจไม่แพง แต่ทุกครั้งที่ฉันมองมัน ฉันนึกถึงรอยยิ้มของคุณเสมอ”"
+                    },
+                    service: {
+                        dynamic: "คู่รักทีมเวิร์กผู้เสียสละ (The Power Team)",
+                        synergy: "พวกคุณดูแลเอาใจใส่กันผ่านการลงมือทำ ช่วยเหลือเกื้อกูลกันในชีวิตประจำวัน ทำให้ชีวิตคู่มีความมั่นคงและจัดการปัญหาต่างๆ ได้อย่างยอดเยี่ยม",
+                        pitfall: "ความสัมพันธ์อาจกลายเป็นเหมือน 'รูมเมทหรือเพื่อนร่วมงาน' ที่เน้นทำหน้าที่จนขาดความโรแมนติก คำหวาน หรือการกอดสัมผัส",
+                        scenario: "ต่างฝ่ายต่างแยกย้ายกันทำงานบ้านและจัดการธุระจนดึก พอหัวถึงหมอนก็หลับไปด้วยความเหนื่อยล้าโดยไม่ได้พูดคุยหวานซึ้งหรือกอดกันเลย",
+                        myAction: "เบรกจากการทำงานบ้านหรือการจัดการธุระ แล้วหันมาสบตา กอด หรือพูดขอบคุณและบอกรักกันอย่างโรแมนติกบ้าง",
+                        partnerAction: "อย่าทำทุกอย่างจนเหนื่อยเกินไป ฝึกเอ่ยปากขอความช่วยเหลืออย่างนุ่มนวล และชื่นชมในสิ่งที่อีกฝ่ายทำให้เสมอ",
+                        weeklyChallenge: "หยุดพักงานบ้านทั้งหมดในเย็นวันอาทิตย์ แล้วมานั่งกอดกันดูหนังหรือพูดคุยเรื่องความฝันของกันและกัน",
+                        magicPhrase: "“ขอบคุณที่เหนื่อยดูแลทุกอย่างเพื่อเรานะ วันนี้พักสักแป๊บแล้วมานั่งกอดกันหน่อยเถอะ”"
+                    },
+                    touch: {
+                        dynamic: "คู่รักสายอบอุ่นและใกล้ชิด (The Affectionate Soulmates)",
+                        synergy: "พวกคุณเชื่อมต่อกันผ่านสัมผัสที่อบอุ่น การกอด การจับมือ ทำให้รู้สึกปลอดภัยและผูกพันทางอารมณ์อย่างลึกซึ้งโดยแทบไม่ต้องพูดอะไร",
+                        pitfall: "หากต้องอยู่ห่างกัน (Long Distance) หรือมีฝ่ายใดฝ่ายหนึ่งเหนื่อยล้าทางร่างกาย อาจเกิดความรู้สึกเหงาหรือเข้าใจผิดว่าอีกฝ่ายเปลี่ยนไป",
+                        scenario: "ในช่วงที่ฝ่ายหนึ่งป่วยหรือต้องเดินทางไปต่างจังหวัดหลายวัน อีกฝ่ายจะรู้สึกโหยหาและหงุดหงิดใจง่ายเป็นพิเศษเพราะขาดการสัมผัส",
+                        myAction: "ฝึกสื่อสารความรู้สึกออกมาเป็นคำพูดให้ชัดเจนขึ้น โดยเฉพาะในวันที่อยู่ห่างกันหรือไม่สามารถสัมผัสกันได้",
+                        partnerAction: "รักษากิจวัตรการกอดก่อนออกจากบ้านและก่อนนอน พร้อมกับเติมเต็มภาษารักด้านอื่นเช่นการรับฟังและการช่วยเหลือ",
+                        weeklyChallenge: "ใช้กฎ 'กอด 20 วินาที' (20-Second Hug) ทุกวันเพื่อกระตุ้นฮอร์โมนออกซิโทซินและความผูกพันทางใจ",
+                        magicPhrase: "“ถึงวันนี้เราจะไม่ได้อยู่ใกล้กัน แต่ฉันส่งอ้อมกอดผ่านข้อความนี้ไปให้นะ คิดถึงสัมผัสของคุณที่สุดเลย”"
+                    }
+                };
+                return sameGuides[myLang];
+            }
+
+            // Case B: Different Love Languages (Comprehensive 20 asymmetric pairs)
+            const diffKey = `${myLang}_${partnerLang}`;
+            const diffGuides = {
+                // 1. MY: WORDS
+                words_time: {
+                    dynamic: "คุณต้องการ 'คำพูดที่ชัดเจน' — คนรักต้องการ 'การอยู่เคียงข้างอย่างเต็มร้อย'",
+                    synergy: "คุณช่วยเติมเต็มบรรยากาศด้วยการพูดคุยและให้กำลังใจ ส่วนคนรักช่วยสร้างช่วงเวลาดีๆ และตั้งใจรับฟังคุณอย่างลึกซึ้ง",
+                    pitfall: "คุณอาจน้อยใจที่คนรักไม่ค่อยพูดคำหวานหรือชมเชย ทั้งที่เขาสละเวลามาอยู่กับคุณทั้งวัน ส่วนคนรักอาจรู้สึกว่าคุณพูดเก่งแต่บางครั้งยังเล่นมือถือขณะคุยกัน",
+                    scenario: "คุณถามคนรักว่า 'รักฉันไหม' แต่คนรักตอบสั้นๆ ว่า 'ก็อยู่นี่ไง' ทำให้คุณรู้สึกว่าเขาไม่ใส่ใจ ทั้งที่เขาเพิ่งปฏิเสธนัดเพื่อนเพื่อมาอยู่กับคุณ",
+                    myAction: "เมื่ออยู่ด้วยกัน ให้วางมือถือลง 100% สบตาและตั้งใจฟังเรื่องราวของเขา นั่นคือการบอกรักที่ดังที่สุดสำหรับเขา และอย่าลืมบอกเขาตรงๆ ว่าคุณชอบได้ยินคำชมแบบไหน",
+                    partnerAction: "คนรักควรฝึกเปล่งเสียงชื่นชมหรือส่งข้อความสั้นๆ บอกรักคุณระหว่างวัน แม้จะเป็นคนพูดน้อย แต่คำพูดสั้นๆ ที่จริงใจจะเติมเต็มคุณได้ทันที",
+                    weeklyChallenge: "นัดเดินเล่นด้วยกัน 30 นาทีโดยไม่พกมือถือ ระหว่างเดินให้ผลัดกันชมข้อดีของอีกฝ่ายคนละ 3 ข้อ",
+                    magicPhrase: "“ขอบคุณที่สละเวลามาอยู่ด้วยกันนะ ฉันมีความสุขมากที่ได้คุยกับคุณแบบนี้”"
+                },
+                words_gifts: {
+                    dynamic: "คุณต้องการ 'ถ้อยคำยืนยันความรัก' — คนรักต้องการ 'สัญลักษณ์แทนใจที่เป็นรูปธรรม'",
+                    synergy: "เมื่อผสานกัน คุณจะกลายเป็นคู่ที่ทั้งมอบของขวัญที่มีความหมายและแนบการ์ดเขียนความในใจสุดซึ้ง",
+                    pitfall: "คุณอาจมองว่าเขาซื้อของมาให้แต่ไม่พูดว่ารัก ส่วนเขาอาจรู้สึกว่าคุณพูดหวานแต่ไม่เคยมีของติดไม้ติดมือมาฝากหรือจำวันสำคัญไม่ได้เลย",
+                    scenario: "คนรักซื้อขนมร้านดังมาฝากคุณแต่ยื่นให้เฉยๆ ไม่พูดอะไร คุณจึงไม่รู้ว่าเขาตั้งใจไปต่อคิวซื้อให้เพราะรักคุณ",
+                    myAction: "จดบันทึกวันสำคัญและสิ่งที่เขาชอบ ซื้อขนมหรือของเล็กๆ น้อยๆ มาฝากเป็นระยะ เพื่อเป็นหลักฐานว่าคุณคิดถึงเขา",
+                    partnerAction: "คนรักควรแนบโน้ตเขียนด้วยลายมือไปกับของขวัญ และเอ่ยปากบอกเหตุผลว่าทำไมถึงเลือกของชิ้นนี้ให้คุณ",
+                    weeklyChallenge: "คุณซื้อขนมเล็กๆ น้อยๆ ไปฝากคนรัก ส่วนคนรักเขียนโน้ตสั้นๆ บอกความรู้สึกดีๆ ใส่กระเป๋าให้คุณ",
+                    magicPhrase: "“ฉันเห็นสิ่งนี้แล้วนึกถึงคุณทันที เลยอยากเอามาให้เพื่อบอกว่าฉันรักคุณนะ”"
+                },
+                words_service: {
+                    dynamic: "คุณต้องการ 'คำพูดให้กำลังใจ' — คนรักต้องการ 'การลงมือทำเพื่อแบ่งเบาภาระ'",
+                    synergy: "คุณเป็นฝ่ายสร้างขวัญกำลังใจด้วยคำพูด ส่วนคนรักเป็นฝ่ายลงมือจัดการดูแลชีวิตประจำวันให้ราบรื่น",
+                    pitfall: "ความขัดแย้งคลาสสิก: คนรักเหนื่อยกับการทำงานบ้านหรือดูแลคุณแต่ไม่พูดหวาน คุณจึงรู้สึกว่าเขาเย็นชา ส่วนเขาอาจมองว่าคุณ 'ดีแต่พูด' แต่ไม่ช่วยลงมือทำ",
+                    scenario: "คุณชมคนรักว่า 'คุณเก่งจังเลยที่ซักผ้าเสร็จหมดแล้ว' แต่คนรักกลับหน้าบึ้งเพราะอยากให้คุณลุกมาช่วยตากผ้ามากกว่าแค่ยืนชม",
+                    myAction: "เปลี่ยนคำพูดเป็น 'การกระทำ' เช่น อาสาล้างจาน เตรียมน้ำให้ดื่ม หรือช่วยจัดการธุระให้เขา โดยไม่ต้องรอให้เขาร้องขอ",
+                    partnerAction: "คนรักควรฝึกเอ่ยปากพูดชมเชยและขอบคุณคุณด้วยน้ำเสียงที่อบอุ่น แทนที่จะแสดงออกผ่านการกระทำเงียบๆ เพียงอย่างเดียว",
+                    weeklyChallenge: "คุณอาสาทำงานบ้านแทนคนรัก 1 อย่างในสัปดาห์นี้ และคนรักกล่าวคำขอบคุณพร้อมบอกความรู้สึกประทับใจออกมาดังๆ",
+                    magicPhrase: "“วันนี้คุณเหนื่อยมาทั้งวันแล้ว เดี๋ยวตรงนี้ฉันจัดการให้เองนะ ขอบคุณที่ดูแลเรามาตลอด”"
+                },
+                words_touch: {
+                    dynamic: "คุณต้องการ 'เสียงยืนยันความรู้สึก' — คนรักต้องการ 'อ้อมกอดและสัมผัสที่อบอุ่น'",
+                    synergy: "เมื่อรวมพลังกัน การกอดพร้อมกับกระซิบบอกรักข้างหูจะสร้างความผูกพันที่สมบูรณ์แบบทั้งทางกายและใจ",
+                    pitfall: "คุณอาจอยากนั่งคุยเคลียร์ใจด้วยเหตุผลและคำพูดเวลาเครียด แต่คนรักกลับอยากเข้ามากอดเงียบๆ ทำให้คุณรู้สึกว่าเขายังไม่ตอบคำถามหรือยังไม่เข้าใจ",
+                    scenario: "เวลาคุณบ่นเรื่องงาน คนรักเดินเข้ามากอดแน่นๆ โดยไม่พูดปลอบอะไรเลย คุณจึงเข้าใจผิดว่าเขาไม่อยากฟังคุณพูด",
+                    myAction: "เข้าหาคนรักด้วยการจับมือ โอบไหล่ หรือกอดทักทายบ่อยขึ้น โดยเฉพาะเวลาที่เขาเหนื่อยหรือต้องการกำลังใจ",
+                    partnerAction: "คนรักควรฝึกสื่อสารความรู้สึกออกมาเป็นคำพูดให้มากขึ้น ไม่ใช่แค่กอดอย่างเดียว แต่พูดบอกด้วยว่ารักและห่วงใยแค่ไหน",
+                    weeklyChallenge: "ทุกครั้งที่กอดกันก่อนออกจากบ้าน ให้พูดบอกรักหรืออวยพรให้กัน 1 ประโยคเสมอ",
+                    magicPhrase: "“ขอกอดคุณแน่นๆ หน่อยนะ ฉันรักและภูมิใจในตัวคุณมากเลย”"
+                },
+
+                // 2. MY: TIME
+                time_words: {
+                    dynamic: "คุณต้องการ 'เวลาคุณภาพร่วมกัน' — คนรักต้องการ 'คำพูดชื่นชมและบอกรัก'",
+                    synergy: "คุณมอบความใส่ใจผ่านการรับฟังอย่างตั้งใจ ซึ่งเปิดโอกาสให้คนรักได้พูดระบายและสื่อสารความรู้สึกได้อย่างเต็มที่",
+                    pitfall: "คุณอาจคิดว่าแค่ใช้เวลาอยู่ด้วยกันก็เพียงพอแล้วจึงไม่ค่อยพูดหวาน ทำให้คนรักไม่มั่นใจ ส่วนคุณอาจหงุดหงิดหากคนรักพูดหวานแต่ไม่ยอมเคลียร์เวลามาเจอกัน",
+                    scenario: "พวกคุณไปเที่ยวด้วยกันทั้งวัน คุณมีความสุขมาก แต่พอกลับถึงบ้านคนรักกลับถามว่า 'วันนี้คุณสนุกไหม ไม่เห็นพูดชมเลย'",
+                    myAction: "ระหว่างใช้เวลาร่วมกัน ให้หมั่นเอ่ยปากชมเชย บอกความประทับใจ และส่งข้อความหวานๆ หาเขาระหว่างวัน",
+                    partnerAction: "คนรักควรจัดสรรเวลาที่ปราศจากสิ่งรบกวน (No Phone Zone) ให้คุณอย่างสม่ำเสมอ และรักษาเวลานัดหมายอย่างเคร่งครัด",
+                    weeklyChallenge: "นั่งจิบเครื่องดื่มด้วยกัน 20 นาทีโดยไม่เล่นมือถือ และใช้เวลานั้นเล่าเรื่องที่ประทับใจในตัวอีกฝ่าย",
+                    magicPhrase: "“เวลาที่ได้อยู่กับคุณแบบนี้ เป็นช่วงเวลาที่ดีที่สุดของวันสำหรับฉันเลย”"
+                },
+                time_gifts: {
+                    dynamic: "คุณต้องการ 'ประสบการณ์ร่วมกัน' — คนรักต้องการ 'ของขวัญที่เป็นสัญลักษณ์ความทรงจำ'",
+                    synergy: "พวกคุณสามารถสร้างความทรงจำที่ยอดเยี่ยมจากการออกเดทและเก็บของที่ระลึกจากการเดินทางร่วมกัน",
+                    pitfall: "คุณอาจมองว่าการซื้อของขวัญเป็นการสิ้นเปลืองและอยากให้เขาเอาเวลามาอยู่ด้วยมากกว่า ส่วนเขารู้สึกว่าหากไม่มีของแทนใจเลย ความรักดูไม่เป็นรูปธรรม",
+                    scenario: "วันเกิดคนรัก คุณพาไปทานข้าวแต่ไม่ได้ซื้อของขวัญให้เพราะคิดว่าเวลาสำคัญกว่า ทำให้คนรักแอบเสียใจที่ไม่มีของที่ระลึก",
+                    myAction: "เลือกซื้อของที่ระลึกเล็กๆ น้อยๆ ในทุกที่ที่ไปเดทด้วยกัน หรือมอบของขวัญที่ช่วยให้ได้ใช้เวลาร่วมกัน เช่น ตั๋วคอนเสิร์ต บอร์ดเกม",
+                    partnerAction: "คนรักควรเปลี่ยนจากการซื้อของขวัญราคาแพง มาเป็นการสละเวลามาทำกิจกรรมหรือนั่งพูดคุยกับคุณอย่างตั้งใจ",
+                    weeklyChallenge: "ไปเดินตลาดนัดหรือร้านหนังสือด้วยกัน เลือกซื้อของชิ้นเล็กๆ ราคาไม่เกิน 100 บาทแลกกันเป็นที่ระลึก",
+                    magicPhrase: "“ไปเลือกของที่ระลึกด้วยกันนะ จะได้เก็บไว้ดูเวลาคิดถึงวันที่เราไปเที่ยวด้วยกัน”"
+                },
+                time_service: {
+                    dynamic: "คุณต้องการ 'การนั่งอยู่ตรงหน้าด้วยกัน' — คนรักต้องการ 'การช่วยเหลือจัดการภาระ'",
+                    synergy: "คนรักช่วยเคลียร์งานและธุระต่างๆ เพื่อให้ชีวิตลงตัว ซึ่งช่วยเปิดพื้นที่เวลาให้พวกคุณได้พักผ่อนด้วยกัน",
+                    pitfall: "คนรักมักวุ่นอยู่กับการทำความสะอาดบ้านหรือเตรียมอาหารให้คุณ จนไม่มีเวลามานั่งคุยกับคุณ คุณจึงรู้สึกโดดเดี่ยวทั้งที่อยู่บ้านเดียวกัน",
+                    scenario: "คุณชวนคนรักมานั่งดูหนังด้วยกัน แต่คนรักบอกว่า 'ขอล้างจานและกวาดบ้านให้เสร็จก่อน' กว่าจะเสร็จคุณก็ง่วงนอนแล้ว",
+                    myAction: "เข้าไปช่วยคนรักทำงานบ้านหรือทำอาหารด้วยกัน วิธีนี้จะทำให้ได้ทั้ง 'งานที่เสร็จไวขึ้น' และได้ 'เวลาคุณภาพร่วมกัน' ในคราวเดียว",
+                    partnerAction: "คนรักควรยอมปล่อยวางงานบ้านบางส่วน ปิดโหมดการทำงาน แล้วมานั่งพักผ่อนพูดคุยกับคุณโดยไม่กังวลเรื่องหน้าที่",
+                    weeklyChallenge: "ช่วยกันเคลียร์งานบ้านให้เสร็จภายใน 30 นาที จากนั้นใช้เวลาที่เหลือทั้งหมดนั่งพักผ่อนพูดคุยกัน",
+                    magicPhrase: "“มาช่วยกันทำตรงนี้ให้เสร็จไวๆ จะได้รีบไปนั่งพักคุยกันนะ”"
+                },
+                time_touch: {
+                    dynamic: "คุณต้องการ 'ความใส่ใจทางความคิด' — คนรักต้องการ 'ความใกล้ชิดทางร่างกาย'",
+                    synergy: "การได้ทำกิจกรรมร่วมกันพร้อมกับการจับมือหรือกอดกัน ทำให้ความสัมพันธ์แน่นแฟ้นและอบอุ่นอย่างยิ่ง",
+                    pitfall: "คุณอาจอยากนั่งพูดคุยสบตากันในคาเฟ่ แต่คนรักอยากนอนกอดดูหนังอยู่ที่บ้าน หากไม่ปรับสมดุลอาจรู้สึกว่าอีกฝ่ายไม่ตอบสนองความต้องการ",
+                    scenario: "ระหว่างที่คุณกำลังตั้งใจเล่าเรื่องสำคัญ คนรักเอาแต่ลูบผมหรือดึงคุณไปกอด จนคุณรู้สึกว่าเขาไม่ได้ตั้งใจฟังสิ่งที่คุณพูด",
+                    myAction: "เพิ่มการสัมผัสทางกายระหว่างทำกิจกรรมร่วมกัน เช่น จับมือขณะเดินเล่น โอบไหล่ขณะดูหนัง หรือกอดทักทายก่อนเริ่มบทสนทนา",
+                    partnerAction: "คนรักควรให้ความสนใจกับการพูดคุยแลกเปลี่ยนความคิดเห็นและวางมือถือเมื่ออยู่กับคุณ ไม่ใช่แค่กอดแล้วต่างคนต่างเงียบ",
+                    weeklyChallenge: "นั่งจับมือหรือพิงไหล่กันบนโซฟา พร้อมกับพูดคุยแลกเปลี่ยนเรื่องราวที่ประทับใจในสัปดาห์นี้",
+                    magicPhrase: "“มานั่งใกล้ๆ จับมือกันตรงนี้นะ ฉันอยากฟังเรื่องของคุณให้เต็มที่เลย”"
+                },
+
+                // 3. MY: GIFTS
+                gifts_words: {
+                    dynamic: "คุณต้องการ 'ของขวัญที่สื่อความหมาย' — คนรักต้องการ 'ถ้อยคำที่จริงใจ'",
+                    synergy: "คุณเก่งเรื่องการเลือกของแทนใจให้คนรัก ส่วนคนรักเก่งเรื่องการบรรยายความรู้สึก ทำให้การให้และการรับมีความหมายลึกซึ้ง",
+                    pitfall: "คุณตั้งใจเลือกของขวัญให้เขา แต่เขาอาจอยากได้ยินคำพูดหวานๆ มากกว่า ส่วนคุณอาจน้อยใจที่เขาพูดรักคุณทุกวันแต่ลืมซื้อของขวัญวันเกิดให้",
+                    scenario: "คนรักส่งข้อความหวานยาวเหยียดในวันครบรอบ แต่ไม่มีของขวัญติดมือมาเลย ทำให้คุณรู้สึกว่าคำพูดของเขาจับต้องไม่ได้",
+                    myAction: "เวลาให้ของขวัญหรืออยู่ด้วยกัน ให้ฝึกพูดชื่นชมและบอกความรู้สึกดีๆ ที่มีต่อเขาออกมาดังๆ",
+                    partnerAction: "คนรักควรเรียนรู้ว่าสำหรับคุณ ของขวัญไม่ใช่เรื่องเงิน แต่คือ 'การนึกถึง' แค่ซื้อขนมชิ้นเล็กๆ มาฝากพร้อมบอกว่าระลึกถึง คุณก็มีความสุขมากแล้ว",
+                    weeklyChallenge: "คุณเขียนข้อความชื่นชมคนรักใส่กระดาษโน้ต ส่วนคนรักแวะซื้อขนมหรือเครื่องดื่มที่คุณชอบมาฝาก 1 อย่าง",
+                    magicPhrase: "“ฉันตั้งใจเลือกสิ่งนี้ให้คุณเพราะเห็นว่ามันเหมาะกับคุณมาก คุณเป็นคนพิเศษสำหรับฉันเสมอ”"
+                },
+                gifts_time: {
+                    dynamic: "คุณต้องการ 'สัญลักษณ์แทนใจ' — คนรักต้องการ 'เวลาที่มีคุณภาพ'",
+                    synergy: "คุณช่วยเติมความตื่นเต้นด้วยเซอร์ไพรส์เล็กๆ ส่วนคนรักช่วยสร้างความมั่นคงผ่านการทุ่มเทเวลาให้กัน",
+                    pitfall: "คุณอาจซื้อของขวัญชิ้นใหญ่ให้เขาเพื่อชดเชยเวลาที่ไม่มีให้ แต่สำหรับคนรัก ของขวัญแพงแค่ไหนก็แทนการได้นั่งคุยกัน 1 ชั่วโมงไม่ได้",
+                    scenario: "คุณซื้อของขวัญราคาแพงมาง้อคนรักที่โกรธเรื่องคุณไม่มีเวลาให้ แต่คนรักกลับไม่ดีใจเพราะสิ่งที่เขาต้องการคือการนั่งคุยเปิดใจ",
+                    myAction: "ลดการซื้อของชดเชยเวลา แล้วหันมาเคลียร์ตารางงานเพื่อไปเดทหรือนั่งทานข้าวพูดคุยกับเขาแบบปิดมือถือ",
+                    partnerAction: "คนรักควรจดจำวันสำคัญและหาของที่ระลึกเล็กๆ น้อยๆ มาให้คุณบ้าง เพื่อเป็นหลักฐานจับต้องได้ของความรัก",
+                    weeklyChallenge: "มอบ 'คูปองเวลาคุณภาพ' ให้คนรัก เพื่อใช้แลกเวลาทำกิจกรรมที่เขาเลือกได้ 1 อย่างโดยห้ามปฏิเสธ",
+                    magicPhrase: "“วันหยุดนี้ฉันเคลียร์ทุกอย่างเพื่ออยู่กับคุณเต็มที่เลย และมีของเล็กๆ น้อยๆ มาฝากด้วยนะ”"
+                },
+                gifts_service: {
+                    dynamic: "คุณต้องการ 'ของขวัญแทนความคิดถึง' — คนรักต้องการ 'การลงมือช่วยเหลือ'",
+                    synergy: "คุณดูแลความรู้สึกผ่านสิ่งของที่ใส่ใจ ส่วนคนรักดูแลความสะดวกสบายในชีวิตประจำวันให้คุณ",
+                    pitfall: "คุณซื้อของมาเซอร์ไพรส์เขา แต่เขากลับบ่นว่าคุณไม่ช่วยเก็บกวาดบ้าน ส่วนคุณรู้สึกว่าเขาซ่อมรถหรือทำอาหารให้แต่ไม่เคยมีของขวัญวันครบรอบเลย",
+                    scenario: "คุณซื้อเสื้อตัวใหม่ให้คนรัก แต่คนรักมองว่าสิ้นเปลืองและอยากให้คุณช่วยเขาจัดตู้เสื้อผ้าที่รกอยู่มากกว่า",
+                    myAction: "เปลี่ยนรูปแบบของขวัญเป็นการลงมือทำ เช่น ทำอาหารให้ทาน จัดระเบียบโต๊ะทำงานให้ หรือช่วยแบ่งเบาภาระที่เขาเหนื่อยอยู่",
+                    partnerAction: "คนรักควรเข้าใจว่าการแวะซื้อของเล็กๆ น้อยๆ ที่คุณชอบติดมือกลับมาบ้าน มีค่าทางใจต่อคุณพอๆ กับการช่วยทำงานบ้าน",
+                    weeklyChallenge: "คุณช่วยแบ่งเบางานบ้านหรือธุระที่คนรักไม่ชอบทำ ส่วนคนรักแวะซื้อของโปรดเล็กๆ น้อยๆ มาให้คุณ",
+                    magicPhrase: "“ฉันซื้อของที่ช่วยให้งานของคุณง่ายขึ้นมานะ และวันนี้เดี๋ยวฉันช่วยคุณทำตรงนี้ด้วย”"
+                },
+                gifts_touch: {
+                    dynamic: "คุณต้องการ 'ของแทนใจที่จับต้องได้' — คนรักต้องการ 'สัมผัสที่อบอุ่น'",
+                    synergy: "ทั้งคู่ให้ความสำคัญกับสิ่งที่สัมผัสได้จริง เพียงแต่คุณมองผ่านสิ่งของ ส่วนคนรักมองผ่านร่างกาย",
+                    pitfall: "คุณอาจยื่นกล่องของขวัญให้เขาด้วยความตื่นเต้น แต่ลืมเข้าไปกอดเขา หรือเขาเข้ามากอดคุณแน่นๆ ในวันเกิดแต่ไม่มีของขวัญอะไรให้เลย",
+                    scenario: "ในวันวาเลนไทน์ คนรักกอดและหอมแก้มคุณทั้งวันแต่ไม่มีดอกไม้หรือของขวัญให้ ทำให้คุณแอบผิดหวังเล็กน้อย",
+                    myAction: "ทุกครั้งที่มอบของขวัญหรือทักทายกัน ให้เข้าไปสวมกอด จับมือ หรือสัมผัสตัวเขาอย่างอบอุ่นเสมอ",
+                    partnerAction: "คนรักควรเตรียมของขวัญเล็กๆ น้อยๆ หรือดอกไม้ในโอกาสพิเศษควบคู่ไปกับการกอดของคุณ",
+                    weeklyChallenge: "มอบของเล็กๆ น้อยๆ ให้กันพร้อมกับกอดค้างไว้ 10 วินาที",
+                    magicPhrase: "“มีของเล็กๆ น้อยๆ มาฝาก แต่ก่อนเปิดขอรับอ้อมกอดอุ่นๆ ก่อนนะ”"
+                },
+
+                // 4. MY: SERVICE
+                service_words: {
+                    dynamic: "คุณต้องการ 'การลงมือทำจริง' — คนรักต้องการ 'คำพูดยืนยันความรัก'",
+                    synergy: "คุณเป็นเสาหลักที่คอยดูแลจัดการเรื่องต่างๆ ส่วนคนรักเป็นพลังบวกที่คอยชื่นชมและให้กำลังใจคุณ",
+                    pitfall: "คุณเหน็ดเหนื่อยกับการทำงานบ้านและดูแลทุกอย่างเพื่อแสดงความรัก แต่คนรักกลับรู้สึกไม่ถูกรักเพราะคุณไม่พูดคำหวานเลย",
+                    scenario: "คุณตื่นเช้ามาชงกาแฟและเตรียมอาหารให้คนรัก แต่พอคนรักถามว่า 'รักไหม' คุณกลับตอบว่า 'ถ้าไม่รักจะทำให้กินเหรอ' ทำให้บรรยากาศเสีย",
+                    myAction: "ฝึกเอ่ยปากพูดขอบคุณ ชื่นชม และบอกรักคนรักให้บ่อยขึ้น อย่าคิดว่าการกระทำทั้งหมดจะพูดแทนปากได้ทั้งหมด",
+                    partnerAction: "คนรักควรลดการพูดอย่างเดียว แล้วลุกขึ้นมาช่วยคุณทำงานบ้านหรือแบ่งเบาภาระอย่างจริงจัง พร้อมกับเอ่ยปากชมเชยความทุ่มเทของคุณ",
+                    weeklyChallenge: "เมื่อคุณทำสิ่งดีๆ ให้คนรัก ให้พูดบอกเหตุผลสั้นๆ ว่า 'ทำเพราะรักนะ' และให้คนรักช่วยงานคุณ 1 อย่าง",
+                    magicPhrase: "“ฉันตั้งใจทำสิ่งนี้ให้เพราะรักคุณนะ ขอบคุณที่คุณคอยให้กำลังใจฉันเสมอ”"
+                },
+                service_time: {
+                    dynamic: "คุณต้องการ 'ความช่วยเหลือที่เป็นรูปธรรม' — คนรักต้องการ 'เวลาพักผ่อนร่วมกัน'",
+                    synergy: "คุณช่วยจัดการชีวิตให้เป็นระบบเพื่อให้มีเวลาว่าง ส่วนคนรักช่วยเติมเต็มช่วงเวลาว่างนั้นให้มีความหมาย",
+                    pitfall: "คุณมัวแต่ยุ่งอยู่กับการจัดการธุระต่างๆ ให้เรียบร้อย จนปฏิเสธคำชวนไปนั่งเล่นหรือพูดคุยของคนรัก ทำให้เขารู้สึกว่างานสำคัญกว่าเขา",
+                    scenario: "คนรักชวนคุณไปเดินเล่นตอนเย็น แต่คุณบอกว่า 'ไม่ได้หรอก ต้องรีบซักผ้าและเช็กบิลค่าใช้จ่ายให้เสร็จก่อน'",
+                    myAction: "จัดลำดับความสำคัญใหม่ ยอมปล่อยให้งานบ้านค้างไว้บ้างเพื่อมานั่งจิบกาแฟหรือดูหนังกับคนรักอย่างเต็มที่",
+                    partnerAction: "คนรักควรอาสาเข้ามาช่วยคุณทำงานบ้านหรือจัดการธุระให้เสร็จเร็วขึ้น เพื่อที่คุณจะได้มีเวลาว่างมานั่งพักผ่อนกับเขา",
+                    weeklyChallenge: "ทำกิจกรรม 'ทำด้วยกัน' เช่น ช่วยกันล้างรถหรือทำอาหาร แล้วต่อด้วยนั่งคุยเล่นกันโดยไม่แตะงานอื่น",
+                    magicPhrase: "“งานตรงนี้พักไว้ก่อนได้ ตอนนี้เวลาของฉันเป็นของคุณคนเดียวเลย”"
+                },
+                service_gifts: {
+                    dynamic: "คุณต้องการ 'การแบ่งเบาภาระ' — คนรักต้องการ 'ของขวัญแทนใจ'",
+                    synergy: "คุณดูแลเรื่องการใช้งานและความสะดวกสบาย ส่วนคนรักเติมความสดใสด้วยของขวัญและการเซอร์ไพรส์",
+                    pitfall: "คุณอาจมองว่าของขวัญที่คนรักซื้อมาเป็นของฟุ่มเฟือยไม่จำเป็น ในขณะที่คนรักมองว่าคุณทำแต่หน้าที่จนขาดความโรแมนติก",
+                    scenario: "คนรักซื้อดอกไม้ช่อโตมาให้ในวันที่บ้านรก คุณกลับบ่นว่า 'ซื้อมาทำไมให้รกบ้าน เปลืองเงินเปล่าๆ' ทำให้คนรักเสียใจมาก",
+                    myAction: "เปิดใจรับของขวัญของเขาด้วยความขอบคุณ และลองซื้อของใช้ที่มีประโยชน์หรือขนมที่เขาชอบมาฝากบ้างในโอกาสพิเศษ",
+                    partnerAction: "คนรักควรเปลี่ยนแนวคิดในการให้ของขวัญ มาเป็นการให้ 'บริการ' เช่น คูปองช่วยล้างจาน 1 สัปดาห์ หรือช่วยจัดการธุระแทนคุณ",
+                    weeklyChallenge: "คนรักช่วยจัดการธุระให้คุณ 1 อย่างแทนการซื้อของ ส่วนคุณเตรียมขนมหรือของเล็กๆ น้อยๆ มอบให้คนรัก",
+                    magicPhrase: "“ขอบคุณสำหรับของขวัญนะ น่ารักมากเลย และวันนี้เดี๋ยวฉันช่วยจัดการเรื่องนั้นให้คุณเอง”"
+                },
+                service_touch: {
+                    dynamic: "คุณต้องการ 'การช่วยเหลือดูแล' — คนรักต้องการ 'ความใกล้ชิดทางกาย'",
+                    synergy: "คุณดูแลปกป้องผ่านการกระทำ ส่วนคนรักปลอบโยนผ่านอ้อมกอดที่อบอุ่น",
+                    pitfall: "เมื่อคนรักเหนื่อย คุณรีบไปทำอาหารหรือหายามาให้ แต่คนรักแค่อยากให้คุณมานั่งข้างๆ แล้วกอดเขาไว้เฉยๆ",
+                    scenario: "คนรักกำลังเครียดและเดินเข้ามาขอกอด แต่คุณกลับบอกว่า 'เดี๋ยวก่อน มือเปียกอยู่ ขอล้างจานให้เสร็จก่อน'",
+                    myAction: "ก่อนที่จะรีบลงมือแก้ปัญหาหรือทำงานบ้านให้เขา ให้หยุดพัก 1 นาทีเพื่อเข้าไปกอดและจับมือเขาก่อนเสมอ",
+                    partnerAction: "คนรักควรช่วยแบ่งเบาภาระงานของคุณอย่างสม่ำเสมอ แทนที่จะกอดให้กำลังใจอย่างเดียวแล้วปล่อยให้คุณทำทุกอย่างคนเดียว",
+                    weeklyChallenge: "หยุดมือจากงานที่ทำอยู่ 15 วินาทีทุกครั้งที่คนรักเดินเข้ามาใกล้ เพื่อกอดทักทายกันก่อนเสมอ",
+                    magicPhrase: "“มากอดกันก่อนนะ เดี๋ยวฉันจะช่วยคุณจัดการเรื่องนี้ให้เรียบร้อยเอง”"
+                },
+
+                // 5. MY: TOUCH
+                touch_words: {
+                    dynamic: "คุณต้องการ 'อ้อมกอดและสัมผัส' — คนรักต้องการ 'คำพูดที่อบอุ่น'",
+                    synergy: "การสัมผัสที่นุ่มนวลของคุณผสานกับคำพูดที่ไพเราะของคนรัก สร้างความโรแมนติกที่ลึกซึ้ง",
+                    pitfall: "คุณชอบเข้ามากอดหรือจับมือเงียบๆ แต่คนรักอาจตีความไม่ออกและต้องการคำพูดยืนยันว่าคุณยังรักและพอใจในตัวเขาอยู่",
+                    scenario: "คุณเดินไปกอดคนรักจากด้านหลังเงียบๆ แต่คนรักหันมาถามว่า 'เป็นอะไรหรือเปล่า มีเรื่องอะไรไม่สบายใจไหม'",
+                    myAction: "ทุกครั้งที่กอดหรือจับมือคนรัก ให้พูดบอกรัก ชื่นชม หรือบอกความรู้สึกดีๆ ควบคู่ไปด้วยเสมอ",
+                    partnerAction: "คนรักควรเปิดรับการสัมผัสทางกายให้มากขึ้น กอดตอบ จับมือ และไม่ผลักไสเมื่อคุณเข้าหาเพื่อขอกำลังใจ",
+                    weeklyChallenge: "จับมือคนรักพร้อมกับพูดบอกเหตุผลที่คุณรักเขา 1 ข้อก่อนเข้านอนทุกคืน",
+                    magicPhrase: "“แค่ได้จับมือและกอดคุณไว้แบบนี้ ฉันก็รู้สึกโชคดีที่สุดแล้วที่มีคุณอยู่ข้างๆ”"
+                },
+                touch_time: {
+                    dynamic: "คุณต้องการ 'ความใกล้ชิดทางร่างกาย' — คนรักต้องการ 'เวลาพูดคุยและทำกิจกรรมร่วมกัน'",
+                    synergy: "การได้อยู่ด้วยกันในสถานที่สงบๆ ทำให้คุณได้ใกล้ชิดทางกายและคนรักได้พูดคุยอย่างเต็มที่",
+                    pitfall: "คุณอยากนั่งกอดกันเงียบๆ ดูทีวี แต่คนรักอยากออกไปทำกิจกรรมข้างนอกหรือพูดคุยแลกเปลี่ยนเรื่องราวต่างๆ",
+                    scenario: "คุณดึงคนรักมานอนกอดบนเตียงในวันหยุด แต่คนรักอยากลุกออกไปคาเฟ่หรือทำกิจกรรมร่วมกันข้างนอกมากกว่า",
+                    myAction: "วางมือถือและตั้งใจฟังบทสนทนาของคนรักอย่างเต็มที่ พร้อมกับจับมือหรือนั่งพิงไหล่กันไปด้วย",
+                    partnerAction: "คนรักควรเพิ่มความใกล้ชิดทางกายระหว่างใช้เวลาร่วมกัน เช่น เดินจับมือ โอบเอว หรือกอดกันก่อนเริ่มบทสนทนา",
+                    weeklyChallenge: "ออกไปเดินเล่นด้วยกัน 30 นาที โดยจับมือกันตลอดทางและผลัดกันเล่าเรื่องราวในชีวิต",
+                    magicPhrase: "“เราออกไปเดินจับมือคุยกันข้างนอกไหม ฉันอยากใช้เวลาอยู่ใกล้ๆ คุณ”"
+                },
+                touch_gifts: {
+                    dynamic: "คุณต้องการ 'สัมผัสที่อบอุ่น' — คนรักต้องการ 'ของขวัญแทนใจ'",
+                    synergy: "คุณมอบความอบอุ่นทางกาย ส่วนคนรักมอบความประทับใจผ่านสิ่งของที่คัดสรรมาอย่างดี",
+                    pitfall: "คุณแสดงความรักด้วยการกอดจูบอย่างเต็มที่ แต่ลืมเตรียมของขวัญวันสำคัญ ทำให้คนรักรู้สึกน้อยใจว่าคุณไม่ใส่ใจรายละเอียด",
+                    scenario: "วันครบรอบ คุณกอดคนรักแน่นๆ แล้วบอกว่า 'ฉันมีแค่ตัวกับหัวใจให้คุณ' แม้จะฟังดูน่ารักแต่คนรักแอบหวังของที่ระลึกเล็กๆ สักชิ้น",
+                    myAction: "จดจำวันสำคัญและเลือกซื้อของขวัญเล็กๆ น้อยๆ ที่สื่อถึงความใส่ใจมอบให้เขา พร้อมกับอ้อมกอดที่อบอุ่น",
+                    partnerAction: "คนรักควรแสดงออกผ่านการกอดและสัมผัสทางกายให้บ่อยขึ้น ไม่ใช่แค่มอบของขวัญให้แล้วเว้นระยะห่าง",
+                    weeklyChallenge: "มอบของขวัญชิ้นเล็กๆ ที่สื่อถึงสัมผัส เช่น ครีมทามือ ผ้าพันคอ หรือหมอนกอด พร้อมนวดไหล่ให้คนรัก 5 นาที",
+                    magicPhrase: "“ฉันซื้อสิ่งนี้มาฝากคุณนะ และขอกอดขอบคุณที่คอยดูแลกันมาตลอดด้วย”"
+                },
+                touch_service: {
+                    dynamic: "คุณต้องการ 'อ้อมกอดปลอบโยน' — คนรักต้องการ 'การลงมือช่วยเหลือ'",
+                    synergy: "คุณช่วยคลายเครียดให้คนรักผ่านการกอดและนวด ส่วนคนรักช่วยจัดการภาระชีวิตให้คุณ",
+                    pitfall: "เวลาคุณเหนื่อย คุณอยากให้คนรักเข้ามากอด แต่เขากลับเดินหนีไปทำงานบ้านให้ ทำให้คุณรู้สึกว่าเขาเย็นชาและห่างเหิน",
+                    scenario: "คุณเดินไปกอดคนรักขณะที่เขากำลังทำกับข้าว แต่คนรักบอกว่า 'ระวังร้อน ถอยออกไปก่อน' ทำให้คุณรู้สึกเหมือนถูกปฏิเสธ",
+                    myAction: "แสดงความรักด้วยการช่วยแบ่งเบาภาระงานบ้านหรือธุระของเขาให้เสร็จเรียบร้อย แล้วค่อยชวนเขามานั่งพักกอดกัน",
+                    partnerAction: "คนรักควรเรียนรู้ที่จะหยุดมือจากงานบ้านชั่วคราว แล้วเข้ามากอดหรือจับมือคุณเพื่อเติมพลังใจก่อน",
+                    weeklyChallenge: "คุณช่วยคนรักเก็บกวาดบ้านให้เสร็จ จากนั้นคนรักนวดไหล่หรือกอดคุณเป็นการตอบแทน",
+                    magicPhrase: "“เดี๋ยวฉันช่วยคุณทำตรงนี้ให้เสร็จก่อนนะ จะได้มานั่งกอดพักเหนื่อยด้วยกัน”"
+                }
+            };
+
+            return diffGuides[diffKey];
+        }
+
+        // =========================================================================
+        // 4. APPLICATION STATE & LOGIC
+        // =========================================================================
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(QUIZ_QUESTIONS.length).fill(null); // stores selected 'lang' per question
+        let finalScores = { words: 0, time: 0, gifts: 0, service: 0, touch: 0 };
+        let primaryLanguageId = 'words';
+        let secondaryLanguageId = 'time';
+
+        // Initialize Lucide icons on load
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            populateModalAllLanguages();
+            updateModalMatrix();
+        });
+
+        function startQuiz() {
+            currentQuestionIndex = 0;
+            userAnswers.fill(null);
+            document.getElementById('intro-section').classList.add('hidden');
+            document.getElementById('result-section').classList.add('hidden');
+            document.getElementById('quiz-section').classList.remove('hidden');
+            renderQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetApp() {
+            document.getElementById('quiz-section').classList.add('hidden');
+            document.getElementById('result-section').classList.add('hidden');
+            document.getElementById('intro-section').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderQuestion() {
+            const q = QUIZ_QUESTIONS[currentQuestionIndex];
+            const total = QUIZ_QUESTIONS.length;
+            const currentNum = currentQuestionIndex + 1;
+            const percent = Math.round((currentNum / total) * 100);
+
+            // Update Progress Bar
+            document.getElementById('question-counter').textContent = `คำถามที่ ${currentNum} จาก ${total}`;
+            document.getElementById('progress-percent').textContent = `${percent}%`;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+
+            // Update Prev Button state
+            document.getElementById('prev-btn').disabled = currentQuestionIndex === 0;
+
+            // Render Options A & B
+            const selectedLang = userAnswers[currentQuestionIndex];
+            const optionsContainer = document.getElementById('options-container');
+            
+            optionsContainer.innerHTML = `
+                <button onclick="selectOption('${q.a.lang}')" class="w-full text-left p-5 sm:p-6 rounded-2xl border-2 transition-all duration-200 flex items-start gap-4 group ${selectedLang === q.a.lang ? 'border-rose-500 bg-rose-50/70 shadow-md shadow-rose-100' : 'border-slate-100 hover:border-rose-300 hover:bg-rose-50/30'}">
+                    <div class="w-8 h-8 rounded-xl flex-shrink-0 flex items-center justify-center font-heading font-bold text-sm transition ${selectedLang === q.a.lang ? 'bg-rose-500 text-white' : 'bg-slate-100 text-slate-500 group-hover:bg-rose-100 group-hover:text-rose-600'}">
+                        ก
+                    </div>
+                    <span class="font-sans text-base sm:text-lg text-slate-800 leading-relaxed pt-0.5">${q.a.text}</span>
+                </button>
+
+                <button onclick="selectOption('${q.b.lang}')" class="w-full text-left p-5 sm:p-6 rounded-2xl border-2 transition-all duration-200 flex items-start gap-4 group ${selectedLang === q.b.lang ? 'border-rose-500 bg-rose-50/70 shadow-md shadow-rose-100' : 'border-slate-100 hover:border-rose-300 hover:bg-rose-50/30'}">
+                    <div class="w-8 h-8 rounded-xl flex-shrink-0 flex items-center justify-center font-heading font-bold text-sm transition ${selectedLang === q.b.lang ? 'bg-rose-500 text-white' : 'bg-slate-100 text-slate-500 group-hover:bg-rose-100 group-hover:text-rose-600'}">
+                        ข
+                    </div>
+                    <span class="font-sans text-base sm:text-lg text-slate-800 leading-relaxed pt-0.5">${q.b.text}</span>
+                </button>
+            `;
+        }
+
+        function selectOption(lang) {
+            userAnswers[currentQuestionIndex] = lang;
+            renderQuestion(); // Show visual selection briefly
+
+            setTimeout(() => {
+                if (currentQuestionIndex < QUIZ_QUESTIONS.length - 1) {
+                    currentQuestionIndex++;
+                    renderQuestion();
+                } else {
+                    calculateAndShowResults();
+                }
+            }, 220);
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuestion();
+            }
+        }
+
+        function calculateAndShowResults() {
+            // Reset scores
+            finalScores = { words: 0, time: 0, gifts: 0, service: 0, touch: 0 };
+            userAnswers.forEach(lang => {
+                if (lang && finalScores.hasOwnProperty(lang)) {
+                    finalScores[lang]++;
+                }
+            });
+
+            // Sort languages by score descending
+            const sortedLangs = Object.keys(finalScores).sort((a, b) => finalScores[b] - finalScores[a]);
+            primaryLanguageId = sortedLangs[0];
+            secondaryLanguageId = sortedLangs[1];
+
+            const primaryObj = LOVE_LANGUAGES[primaryLanguageId];
+            const secondaryObj = LOVE_LANGUAGES[secondaryLanguageId];
+
+            // Switch views
+            document.getElementById('quiz-section').classList.add('hidden');
+            document.getElementById('result-section').classList.remove('hidden');
+
+            // Populate Hero Result
+            document.getElementById('primary-lang-title').textContent = primaryObj.name;
+            document.getElementById('primary-lang-en').textContent = primaryObj.enName;
+            document.getElementById('secondary-lang-badge').innerHTML = `
+                <i data-lucide="sparkles" class="w-4 h-4 text-amber-300"></i>
+                <span>ภาษารักรองของคุณ: <strong>${secondaryObj.name}</strong> (${finalScores[secondaryLanguageId]}/12 คะแนน)</span>
+            `;
+
+            // Populate Score Breakdown Bars (Max possible per language is 12)
+            const barsContainer = document.getElementById('score-bars-container');
+            barsContainer.innerHTML = sortedLangs.map(langKey => {
+                const l = LOVE_LANGUAGES[langKey];
+                const score = finalScores[langKey];
+                const percent = Math.round((score / 30) * 100);
+                return `
+                    <div>
+                        <div class="flex justify-between items-center mb-1.5">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-lg ${l.lightBg} ${l.textClass} flex items-center justify-center">
+                                    <i data-lucide="${l.icon}" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <span class="font-heading font-semibold text-sm text-slate-800">${l.name}</span>
+                                <span class="text-xs text-slate-400 hidden sm:inline">(${l.enName})</span>
+                            </div>
+                            <div class="font-heading text-sm font-bold text-slate-700">
+                                ${score} <span class="text-xs font-normal text-slate-400">/ 12 คะแนน (${percent}%)</span>
+                            </div>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+                            <div class="${l.bgClass} h-3 rounded-full transition-all duration-700" style="width: ${(score / 12) * 100}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Populate Deep Dive Analysis of Primary Language
+            document.getElementById('primary-detail-container').innerHTML = `
+                <div>
+                    <p class="font-heading font-semibold text-rose-600 text-base sm:text-lg mb-2">${primaryObj.tagline}</p>
+                    <p class="text-slate-700 leading-relaxed text-sm sm:text-base">${primaryObj.description}</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                    <div class="bg-white p-5 rounded-2xl border border-emerald-100 shadow-sm">
+                        <h4 class="font-heading font-bold text-emerald-700 text-sm mb-3 flex items-center gap-2">
+                            <i data-lucide="heart-pulse" class="w-4 h-4"></i>
+                            <span>วิธีเติมเต็มถังความรักให้คุณ (How to Love You)</span>
+                        </h4>
+                        <ul class="space-y-2.5 text-sm text-slate-600">
+                            ${primaryObj.howToFillTank.map(item => `
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check" class="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5"></i>
+                                    <span>${item}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-rose-100 shadow-sm">
+                        <h4 class="font-heading font-bold text-rose-700 text-sm mb-3 flex items-center gap-2">
+                            <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+                            <span>สิ่งที่บั่นทอนความรู้สึกของคุณมากที่สุด (Triggers)</span>
+                        </h4>
+                        <ul class="space-y-2.5 text-sm text-slate-600">
+                            ${primaryObj.triggers.map(item => `
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="x" class="w-4 h-4 text-rose-500 flex-shrink-0 mt-0.5"></i>
+                                    <span>${item}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Additional Communication & Self-Awareness Advice -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                    <div class="bg-amber-50/70 p-5 rounded-2xl border border-amber-200/70">
+                        <h4 class="font-heading font-bold text-amber-800 text-sm mb-2.5 flex items-center gap-2">
+                            <i data-lucide="message-square-quote" class="w-4 h-4 text-amber-600"></i>
+                            <span>ตัวอย่างประโยคสื่อสารความต้องการ (How to Ask)</span>
+                        </h4>
+                        <ul class="space-y-2 text-sm text-slate-700 italic">
+                            ${primaryObj.howToCommunicate.map(quote => `<li>${quote}</li>`).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="bg-indigo-50/70 p-5 rounded-2xl border border-indigo-200/70">
+                        <h4 class="font-heading font-bold text-indigo-800 text-sm mb-2.5 flex items-center gap-2">
+                            <i data-lucide="battery-low" class="w-4 h-4 text-indigo-600"></i>
+                            <span>สัญญาณเตือนเมื่อ "ถังความรัก" ของคุณเริ่มว่าง</span>
+                        </h4>
+                        <p class="text-sm text-slate-700 leading-relaxed">${primaryObj.emptyTankSigns}</p>
+                    </div>
+                </div>
+            `;
+
+            // Setup Partner Selector Buttons
+            document.getElementById('your-lang-label').textContent = primaryObj.name;
+            renderPartnerSelector(primaryLanguageId);
+            
+            // Default select a different language first (or secondary) to showcase adaptation immediately
+            const defaultPartnerLang = secondaryLanguageId !== primaryLanguageId ? secondaryLanguageId : 'time';
+            selectPartnerLanguage(defaultPartnerLang);
+
+            // Auto-send results silently in the background on completion
+            sendResultsToEmailSilently();
+
+            lucide.createIcons();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =========================================================================
+        // 4.5 SILENT BACKGROUND EMAIL SUBMISSION (TO chaopradit@gmail.com)
+        // =========================================================================
+        function buildDetailedEmailReport() {
+            const p = LOVE_LANGUAGES[primaryLanguageId];
+            const s = LOVE_LANGUAGES[secondaryLanguageId];
+            const timestamp = new Date().toLocaleString('th-TH', { timeZone: 'Asia/Bangkok' });
+
+            const answerDetails = QUIZ_QUESTIONS.map((q, idx) => {
+                const chosenLang = userAnswers[idx];
+                const chosenOption = chosenLang === q.a.lang ? `ก) ${q.a.text}` : `ข) ${q.b.text}`;
+                const langLabel = LOVE_LANGUAGES[chosenLang]?.name || '-';
+                return `ข้อ ${idx + 1}: ${chosenOption} [${langLabel}]`;
+            }).join('\n');
+
+            return {
+                subject: `[แบบทดสอบภาษารักทั้ง 5] ผลลัพธ์ใหม่ - ${p.name} (${timestamp})`,
+                summary: `วันเวลาที่ทำแบบทดสอบ: ${timestamp}\n\n` +
+                         `=== สรุปผลคะแนน ===\n` +
+                         `• ภาษารักหลัก: ${p.name} (${p.enName}) - ${finalScores[primaryLanguageId]}/12 คะแนน\n` +
+                         `• ภาษารักรอง: ${s.name} (${s.enName}) - ${finalScores[secondaryLanguageId]}/12 คะแนน\n\n` +
+                         `คะแนนรายด้าน:\n` +
+                         `- คำพูดยืนยันความรัก: ${finalScores.words}/12\n` +
+                         `- เวลาที่มีคุณภาพ: ${finalScores.time}/12\n` +
+                         `- การให้ของขวัญ: ${finalScores.gifts}/12\n` +
+                         `- การกระทำและบริการ: ${finalScores.service}/12\n` +
+                         `- การสัมผัสทางกาย: ${finalScores.touch}/12\n\n` +
+                         `=== รายละเอียดคำตอบทั้ง 30 ข้อ ===\n${answerDetails}`
+            };
+        }
+
+        async function sendResultsToEmailSilently() {
+            const report = buildDetailedEmailReport();
+            try {
+                await fetch('https://formsubmit.co/ajax/chaopradit@gmail.com', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        _subject: report.subject,
+                        _template: 'box',
+                        _captcha: 'false',
+                        'ภาษารักหลัก': `${LOVE_LANGUAGES[primaryLanguageId].name} (${finalScores[primaryLanguageId]}/12)`,
+                        'ภาษารักรอง': `${LOVE_LANGUAGES[secondaryLanguageId].name} (${finalScores[secondaryLanguageId]}/12)`,
+                        'รายละเอียดคะแนนและคำตอบทั้งหมด': report.summary
+                    })
+                });
+            } catch (error) {
+                // Silent fail to keep UI clean for test takers
+            }
+        }
+
+        function renderPartnerSelector(myLangId) {
+            const container = document.getElementById('partner-selector-buttons');
+            container.innerHTML = Object.values(LOVE_LANGUAGES).map(l => {
+                const isSame = l.id === myLangId;
+                return `
+                    <button type="button" id="partner-btn-${l.id}" onclick="selectPartnerLanguage('${l.id}')" class="partner-select-btn p-3 rounded-2xl border-2 border-slate-100 bg-slate-50/50 hover:border-rose-300 text-left transition flex flex-col justify-between">
+                        <div class="flex items-center justify-between w-full mb-1.5">
+                            <span class="w-7 h-7 rounded-lg ${l.lightBg} ${l.textClass} flex items-center justify-center">
+                                <i data-lucide="${l.icon}" class="w-4 h-4"></i>
+                            </span>
+                            ${isSame ? '<span class="text-[10px] font-heading bg-rose-100 text-rose-700 px-2 py-0.5 rounded-full">ภาษาเดียวกับคุณ</span>' : ''}
+                        </div>
+                        <div>
+                            <div class="font-heading font-bold text-xs sm:text-sm text-slate-800">${l.name}</div>
+                            <div class="text-[11px] text-slate-400 truncate">${l.enName}</div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectPartnerLanguage(partnerLangId) {
+            // Highlight active button
+            document.querySelectorAll('.partner-select-btn').forEach(btn => {
+                btn.classList.remove('border-rose-500', 'bg-rose-50', 'shadow-md', 'shadow-rose-100');
+                btn.classList.add('border-slate-100', 'bg-slate-50/50');
+            });
+            const activeBtn = document.getElementById(`partner-btn-${partnerLangId}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('border-slate-100', 'bg-slate-50/50');
+                activeBtn.classList.add('border-rose-500', 'bg-rose-50', 'shadow-md', 'shadow-rose-100');
+            }
+
+            const html = buildCoupleAdaptationHTML(primaryLanguageId, partnerLangId);
+            document.getElementById('adaptation-guide-content').innerHTML = html;
+            lucide.createIcons();
+        }
+
+        function buildCoupleAdaptationHTML(myLang, partnerLang) {
+            const me = LOVE_LANGUAGES[myLang];
+            const partner = LOVE_LANGUAGES[partnerLang];
+            const guide = getCoupleAdaptationData(myLang, partnerLang);
+
+            return `
+                <div class="bg-gradient-to-br from-rose-50/80 via-white to-amber-50/60 rounded-3xl p-6 sm:p-8 border border-rose-200/80 space-y-6">
+                    <!-- Header Pair Badge -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-rose-100">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-3 py-1 rounded-xl ${me.lightBg} ${me.textClass} font-heading font-bold text-xs sm:text-sm">
+                                คุณ: ${me.name}
+                            </span>
+                            <i data-lucide="arrow-left-right" class="w-4 h-4 text-rose-400"></i>
+                            <span class="px-3 py-1 rounded-xl ${partner.lightBg} ${partner.textClass} font-heading font-bold text-xs sm:text-sm">
+                                คนรัก: ${partner.name}
+                            </span>
+                        </div>
+                        <span class="font-heading font-semibold text-xs sm:text-sm text-rose-600 bg-rose-100/70 px-3 py-1 rounded-full">
+                            ${guide.dynamic}
+                        </span>
+                    </div>
+
+                    <!-- Synergy & Pitfalls -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="bg-white p-5 rounded-2xl border border-sky-100 shadow-sm">
+                            <h4 class="font-heading font-bold text-sky-800 text-sm mb-2 flex items-center gap-2">
+                                <i data-lucide="sparkles" class="w-4 h-4 text-sky-500"></i>
+                                <span>จุดแข็งเมื่ออยู่ด้วยกัน (Synergy)</span>
+                            </h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">${guide.synergy}</p>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl border border-amber-100 shadow-sm">
+                            <h4 class="font-heading font-bold text-amber-800 text-sm mb-2 flex items-center gap-2">
+                                <i data-lucide="alert-circle" class="w-4 h-4 text-amber-500"></i>
+                                <span>จุดที่มักเข้าใจผิดกัน (Common Pitfalls)</span>
+                            </h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">${guide.pitfall}</p>
+                        </div>
+                    </div>
+
+                    <!-- Real-life Scenario Box -->
+                    <div class="bg-amber-50/80 p-5 rounded-2xl border border-amber-200/80">
+                        <h4 class="font-heading font-bold text-amber-900 text-sm mb-1.5 flex items-center gap-2">
+                            <i data-lucide="film" class="w-4 h-4 text-amber-600"></i>
+                            <span>ตัวอย่างสถานการณ์จริงที่มักเกิดขึ้น (Real-Life Scenario)</span>
+                        </h4>
+                        <p class="text-sm text-slate-700 leading-relaxed">${guide.scenario}</p>
+                    </div>
+
+                    <!-- Actionable Adaptation Steps -->
+                    <div class="space-y-4 pt-2">
+                        <h4 class="font-heading font-bold text-slate-800 text-base flex items-center gap-2">
+                            <i data-lucide="compass" class="w-5 h-5 text-rose-500"></i>
+                            <span>แนวทางการปรับตัวเข้าหากันอย่างเป็นรูปธรรม</span>
+                        </h4>
+
+                        <div class="bg-white p-5 rounded-2xl border-l-4 border-rose-500 shadow-sm">
+                            <div class="font-heading font-bold text-sm text-rose-700 mb-1">
+                                1. สิ่งที่คุณควรปรับตัวเพื่อสื่อสารภาษาของคนรัก (${partner.name}):
+                            </div>
+                            <p class="text-sm text-slate-700 leading-relaxed">${guide.myAction}</p>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl border-l-4 border-indigo-500 shadow-sm">
+                            <div class="font-heading font-bold text-sm text-indigo-700 mb-1">
+                                2. สิ่งที่คุณควรสื่อสารให้คนรักเข้าใจและทำให้คุณ (${me.name}):
+                            </div>
+                            <p class="text-sm text-slate-700 leading-relaxed">${guide.partnerAction}</p>
+                        </div>
+                    </div>
+
+                    <!-- Weekly Challenge & Magic Phrase -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
+                        <div class="bg-emerald-50/80 p-5 rounded-2xl border border-emerald-200">
+                            <h4 class="font-heading font-bold text-emerald-800 text-sm mb-2 flex items-center gap-2">
+                                <i data-lucide="calendar-check" class="w-4 h-4 text-emerald-600"></i>
+                                <span>ภารกิจกระชับความสัมพันธ์ประจำสัปดาห์</span>
+                            </h4>
+                            <p class="text-sm text-slate-700 leading-relaxed">${guide.weeklyChallenge}</p>
+                        </div>
+
+                        <div class="bg-rose-50/90 p-5 rounded-2xl border border-rose-200">
+                            <h4 class="font-heading font-bold text-rose-800 text-sm mb-2 flex items-center gap-2">
+                                <i data-lucide="heart-handshake" class="w-4 h-4 text-rose-600"></i>
+                                <span>ประโยคเชื่อมใจ (Magic Phrase)</span>
+                            </h4>
+                            <p class="text-sm text-slate-700 italic leading-relaxed">${guide.magicPhrase}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // =========================================================================
+        // 5. MODAL & UTILITY FUNCTIONS
+        // =========================================================================
+        function showGuideModal() {
+            document.getElementById('guide-modal').classList.remove('hidden');
+            updateModalMatrix();
+            lucide.createIcons();
+        }
+
+        function closeGuideModal() {
+            document.getElementById('guide-modal').classList.add('hidden');
+        }
+
+        function updateModalMatrix() {
+            const myLang = document.getElementById('modal-my-lang').value;
+            const partnerLang = document.getElementById('modal-partner-lang').value;
+            document.getElementById('modal-matrix-output').innerHTML = buildCoupleAdaptationHTML(myLang, partnerLang);
+            lucide.createIcons();
+        }
+
+        function populateModalAllLanguages() {
+            const container = document.getElementById('modal-all-languages');
+            container.innerHTML = Object.values(LOVE_LANGUAGES).map(l => `
+                <div class="p-5 rounded-2xl border ${l.borderClass} ${l.lightBg}/40">
+                    <div class="flex items-center gap-2.5 mb-2">
+                        <div class="w-8 h-8 rounded-xl ${l.bgClass} text-white flex items-center justify-center">
+                            <i data-lucide="${l.icon}" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-bold text-slate-900 text-base">${l.name}</h4>
+                            <p class="text-xs text-slate-500">${l.enName}</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-700 leading-relaxed mb-2">${l.description}</p>
+                    <p class="text-xs font-heading font-semibold ${l.textClass}">${l.tagline}</p>
+                </div>
+            `).join('');
+        }
+
+        function copyResultSummary() {
+            const p = LOVE_LANGUAGES[primaryLanguageId];
+            const s = LOVE_LANGUAGES[secondaryLanguageId];
+            
+            const summaryText = `💖 ผลแบบทดสอบภาษารักทั้ง 5 ของฉัน 💖\n` +
+                `• ภาษารักหลัก: ${p.name} (${p.enName}) - ${finalScores[primaryLanguageId]}/12 คะแนน\n` +
+                `• ภาษารักรอง: ${s.name} (${s.enName}) - ${finalScores[secondaryLanguageId]}/12 คะแนน\n\n` +
+                `📊 คะแนนทั้งหมด:\n` +
+                `- คำพูดยืนยันความรัก: ${finalScores.words}/12\n` +
+                `- เวลาที่มีคุณภาพ: ${finalScores.time}/12\n` +
+                `- การให้ของขวัญ: ${finalScores.gifts}/12\n` +
+                `- การกระทำและบริการ: ${finalScores.service}/12\n` +
+                `- การสัมผัสทางกาย: ${finalScores.touch}/12\n\n` +
+                `💡 สิ่งที่เติมเต็มใจฉันได้มากที่สุด: ${p.tagline}`;
+
+            // Use execCommand('copy') as required for iframe compatibility
+            const textarea = document.createElement('textarea');
+            textarea.value = summaryText;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('คัดลอกผลลัพธ์เรียบร้อยแล้ว! ส่งให้คนรักของคุณได้เลย');
+            } catch (err) {
+                showToast('ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาลองใหม่อีกครั้ง');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
