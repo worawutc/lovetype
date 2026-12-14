@@ -120,6 +120,24 @@
                 </div>
             </div>
 
+            <!-- Nickname Input before starting -->
+            <div class="max-w-md mx-auto mb-8 text-left">
+                <label for="user-nickname-input" class="block font-heading text-sm font-semibold text-slate-700 mb-2">
+                    กรอกชื่อเล่นของคุณก่อนเริ่มทำแบบทดสอบ <span class="text-rose-500">*</span>
+                </label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+                        <i data-lucide="user" class="w-5 h-5"></i>
+                    </div>
+                    <input type="text" id="user-nickname-input" placeholder="เช่น นนท์, มิ้นท์, บีม..."
+                        class="w-full pl-11 pr-4 py-3.5 rounded-2xl border-2 border-rose-100 bg-rose-50/30 focus:bg-white focus:border-rose-500 focus:outline-none font-heading text-slate-800 placeholder:text-slate-400 transition">
+                </div>
+                <p id="nickname-error" class="hidden text-xs text-rose-600 mt-1.5 font-heading flex items-center gap-1">
+                    <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i>
+                    <span>กรุณากรอกชื่อเล่นของคุณก่อนเริ่มทำแบบทดสอบครับ</span>
+                </p>
+            </div>
+
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <button onclick="startQuiz()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-700 hover:to-pink-700 text-white font-heading font-semibold text-lg shadow-lg shadow-rose-200 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
                     <span>เริ่มทำแบบทดสอบ (30 ข้อ)</span>
@@ -177,7 +195,7 @@
             <div class="bg-white rounded-3xl shadow-xl shadow-rose-100/50 border border-rose-100 overflow-hidden">
                 <div class="bg-gradient-to-r from-rose-600 via-pink-600 to-rose-500 p-6 sm:p-10 text-white text-center relative overflow-hidden">
                     <div class="relative z-10">
-                        <span class="inline-block px-3.5 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-heading font-medium tracking-wide uppercase mb-3">
+                        <span id="result-nickname-label" class="inline-block px-3.5 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-heading font-medium tracking-wide uppercase mb-3">
                             ภาษารักหลักของคุณคือ
                         </span>
                         <h1 id="primary-lang-title" class="font-heading text-3xl sm:text-5xl font-bold mb-2">
@@ -801,6 +819,7 @@
         // =========================================================================
         // 4. APPLICATION STATE & LOGIC
         // =========================================================================
+        let userNickname = '';
         let currentQuestionIndex = 0;
         let userAnswers = new Array(QUIZ_QUESTIONS.length).fill(null); // stores selected 'lang' per question
         let finalScores = { words: 0, time: 0, gifts: 0, service: 0, touch: 0 };
@@ -812,9 +831,29 @@
             lucide.createIcons();
             populateModalAllLanguages();
             updateModalMatrix();
+
+            const nicknameInput = document.getElementById('user-nickname-input');
+            if (nicknameInput) {
+                nicknameInput.addEventListener('input', () => {
+                    document.getElementById('nickname-error').classList.add('hidden');
+                });
+                nicknameInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') startQuiz();
+                });
+            }
         });
 
         function startQuiz() {
+            const nicknameInput = document.getElementById('user-nickname-input');
+            const trimmedName = nicknameInput ? nicknameInput.value.trim() : '';
+            if (!trimmedName) {
+                const errEl = document.getElementById('nickname-error');
+                errEl.classList.remove('hidden');
+                nicknameInput.focus();
+                lucide.createIcons();
+                return;
+            }
+            userNickname = trimmedName;
             currentQuestionIndex = 0;
             userAnswers.fill(null);
             document.getElementById('intro-section').classList.add('hidden');
@@ -909,6 +948,7 @@
             document.getElementById('result-section').classList.remove('hidden');
 
             // Populate Hero Result
+            document.getElementById('result-nickname-label').textContent = `ภาษารักหลักของคุณ${userNickname} คือ`;
             document.getElementById('primary-lang-title').textContent = primaryObj.name;
             document.getElementById('primary-lang-en').textContent = primaryObj.enName;
             document.getElementById('secondary-lang-badge').innerHTML = `
@@ -1035,8 +1075,9 @@
             }).join('\n');
 
             return {
-                subject: `[แบบทดสอบภาษารักทั้ง 5] ผลลัพธ์ใหม่ - ${p.name} (${timestamp})`,
-                summary: `วันเวลาที่ทำแบบทดสอบ: ${timestamp}\n\n` +
+                subject: `[แบบทดสอบภาษารักทั้ง 5] คุณ${userNickname} - ${p.name} (${timestamp})`,
+                summary: `ชื่อเล่นผู้ทำแบบทดสอบ: ${userNickname}\n` +
+                         `วันเวลาที่ทำแบบทดสอบ: ${timestamp}\n\n` +
                          `=== สรุปผลคะแนน ===\n` +
                          `• ภาษารักหลัก: ${p.name} (${p.enName}) - ${finalScores[primaryLanguageId]}/12 คะแนน\n` +
                          `• ภาษารักรอง: ${s.name} (${s.enName}) - ${finalScores[secondaryLanguageId]}/12 คะแนน\n\n` +
@@ -1063,6 +1104,7 @@
                         _subject: report.subject,
                         _template: 'box',
                         _captcha: 'false',
+                        'ชื่อเล่นผู้ทำแบบทดสอบ': userNickname,
                         'ภาษารักหลัก': `${LOVE_LANGUAGES[primaryLanguageId].name} (${finalScores[primaryLanguageId]}/12)`,
                         'ภาษารักรอง': `${LOVE_LANGUAGES[secondaryLanguageId].name} (${finalScores[secondaryLanguageId]}/12)`,
                         'รายละเอียดคะแนนและคำตอบทั้งหมด': report.summary
@@ -1249,7 +1291,7 @@
             const p = LOVE_LANGUAGES[primaryLanguageId];
             const s = LOVE_LANGUAGES[secondaryLanguageId];
             
-            const summaryText = `💖 ผลแบบทดสอบภาษารักทั้ง 5 ของฉัน 💖\n` +
+            const summaryText = `💖 ผลแบบทดสอบภาษารักทั้ง 5 ของคุณ${userNickname} 💖\n` +
                 `• ภาษารักหลัก: ${p.name} (${p.enName}) - ${finalScores[primaryLanguageId]}/12 คะแนน\n` +
                 `• ภาษารักรอง: ${s.name} (${s.enName}) - ${finalScores[secondaryLanguageId]}/12 คะแนน\n\n` +
                 `📊 คะแนนทั้งหมด:\n` +
